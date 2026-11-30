@@ -185,7 +185,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <h3 class="text-base sm:text-lg font-extrabold text-white">جدول السوات والأكواد</h3>
-              <p class="text-xs text-slate-400">مرتب حسب تسلسل الرتب من الأعلى إلى الأدنى — صلاحية العمليات عرض فقط ولا يمكنها التعديل أو الحذف على الجدول</p>
+              <p class="text-xs text-slate-400">مرتب حسب تسلسل الرتب من الأعلى إلى الأدنى — التعديل والحذف يتطلبان باسورد الإدارة الكاملة</p>
             </div>
             <div class="flex items-center gap-2">
               <input id="code-search" type="text" placeholder="ابحث بالاسم أو الكود أو الرتبة..."
@@ -342,7 +342,7 @@
               <ul class="space-y-1.5 text-xs text-slate-200">
                 <li>• تسجيل البلاغات في تبويب البلاغات والعمليات</li>
                 <li>• إضافة التقارير في تبويب التقارير</li>
-                <li>• استعراض باقي الأقسام والرتب والجدول (بدون أي تعديل أو حذف على الجدول)</li>
+                <li>• استعراض باقي الأقسام والرتب والجدول (بدون تعديل أو حذف على الجدول)</li>
               </ul>
               <button type="button" onclick="openPasswordModal('op')"
                 class="w-full rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2 transition cursor-pointer">
@@ -474,7 +474,6 @@
     }
 
     function canModifyCodesTable() {
-      // صلاحية العمليات (op) ممنوع عليها نهائياً التعديل أو الإضافة أو الحذف أو الاستعادة على الجدول
       return appState.accessLevel === 'full';
     }
 
@@ -747,7 +746,7 @@
         return `
           <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm sm:text-base font-extrabold text-white">${index + 1}. ${escapeHtml(rankName)}</h4>
+              <h4 class="text-sm sm:text-base font-extrabold text-white">${index + 1}.${escapeHtml(rankName)}</h4>
               <div class="flex flex-wrap items-center gap-1.5">${badges}</div>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(RANK_DESCRIPTIONS[rankName] || '')}</p>
@@ -774,249 +773,4 @@
             <div class="text-xs text-slate-400 mt-0.5">المسؤول: ${escapeHtml(rep.officer)} • الحالة: ${escapeHtml(rep.status)}</div>
           </div>
           <button type="button" onclick="deleteReportItem('${rep.id}')"
-            class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
-            حذف
-          </button>
-        </div>
-      `).join('');
-    }
-
-    window.deleteReportItem = function (id) {
-      if (!hasFullAccess()) {
-        showToast('حذف البلاغ يتطلب باسورد الإدارة الكاملة');
-        openPasswordModal('full');
-        return;
-      }
-      appState.reports = appState.reports.filter((r) => r.id !== id);
-      saveState();
-      renderReports();
-      showToast('تم حذف البلاغ');
-    };
-
-    function renderFieldReports() {
-      const container = document.getElementById('field-reports-list');
-      const countEl = document.getElementById('count-field-reports');
-      if (countEl) countEl.textContent = String(appState.fieldReports.length);
-      if (!container) return;
-
-      if (!appState.fieldReports.length) {
-        container.innerHTML = '<div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 text-xs text-slate-400">لا توجد تقارير مسجلة حالياً</div>';
-        return;
-      }
-
-      container.innerHTML = appState.fieldReports.map((item) => `
-        <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-sm font-extrabold text-white">${escapeHtml(item.title)}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/25">
-                ${escapeHtml(item.type)}
-              </span>
-            </div>
-            <button type="button" onclick="deleteFieldReportItem('${item.id}')"
-              class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
-              حذف التقرير
-            </button>
-          </div>
-          <div class="text-xs text-slate-400">معد التقرير: <span class="text-sky-300 font-bold">${escapeHtml(item.author)}</span> • التاريخ: ${escapeHtml(item.date)}</div>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(item.summary)}</p>
-        </div>
-      `).join('');
-    }
-
-    window.deleteFieldReportItem = function (id) {
-      if (!hasFullAccess()) {
-        showToast('حذف التقرير يتطلب باسورد الإدارة الكاملة');
-        openPasswordModal('full');
-        return;
-      }
-      appState.fieldReports = appState.fieldReports.filter((r) => r.id !== id);
-      saveState();
-      renderFieldReports();
-      showToast('تم حذف التقرير');
-    };
-
-    function renderAll() {
-      renderAccessBadge();
-      renderReadiness();
-      renderCodesTable();
-      renderRoster();
-      renderReports();
-      renderFieldReports();
-      setActiveTab(appState.activeTab || 'codes');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const startBtn = document.getElementById('btn-start-portal');
-      if (startBtn) {
-        startBtn.addEventListener('click', enterSwatPortal);
-      }
-
-      const pwForm = document.getElementById('password-form');
-      if (pwForm) {
-        pwForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('pw-input');
-          const err = document.getElementById('pw-error');
-          const val = (input ? input.value : '').trim();
-
-          if (!pendingTier) return;
-
-          if (pendingTier === 'full' && val === ACCESS_PASSWORDS.full) {
-            appState.accessLevel = 'full';
-            saveState();
-            closePasswordModal();
-            renderAll();
-            showToast('تم تفعيل صلاحية الإدارة الكاملة');
-          } else if (pendingTier === 'op' && (val === ACCESS_PASSWORDS.op || val === ACCESS_PASSWORDS.full)) {
-            appState.accessLevel = val === ACCESS_PASSWORDS.full ? 'full' : 'op';
-            saveState();
-            closePasswordModal();
-            renderAll();
-            showToast('تم تفعيل صلاحية العمليات (بلاغات وتقارير فقط)');
-          } else if (err) {
-            err.classList.remove('hidden');
-          }
-        });
-      }
-
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const tab = btn.getAttribute('data-tab');
-          if (tab) setActiveTab(tab);
-        });
-      });
-
-      document.querySelectorAll('.readiness-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const status = btn.getAttribute('data-readiness');
-          if (status) setReadiness(status);
-        });
-      });
-
-      const codeSearch = document.getElementById('code-search');
-      if (codeSearch) {
-        codeSearch.addEventListener('input', renderCodesTable);
-      }
-
-      const resetBtn = document.getElementById('btn-reset-defaults');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          if (!canModifyCodesTable()) {
-            showToast('صلاحية العمليات لا يمكنها استعادة أو تعديل الجدول');
-            return;
-          }
-          appState.codes = DEFAULT_CODES.slice();
-          saveState();
-          resetCodeForm();
-          renderCodesTable();
-          renderRoster();
-          showToast('تمت استعادة الجدول الأساسي');
-        });
-      }
-
-      const codeForm = document.getElementById('code-form');
-      if (codeForm) {
-        codeForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (!canModifyCodesTable()) {
-            showToast('صلاحية العمليات لا يمكنها الإضافة أو التعديل على الجدول');
-            return;
-          }
-          const editId = document.getElementById('code-edit-id').value.trim();
-          const name = document.getElementById('code-name').value.trim();
-          const code = document.getElementById('code-tag').value.trim();
-          const rank = document.getElementById('code-rank').value;
-          const note = document.getElementById('code-note').value.trim();
-
-          if (!name || !code) return;
-
-          if (editId) {
-            appState.codes = appState.codes.map((row) =>
-              row.id === editId ? { ...row, name, code, rank, note } : row
-            );
-            showToast('تم تحديث البيانات في الجدول');
-          } else {
-            appState.codes.push({
-              id: 'c-' + Date.now(),
-              name,
-              code,
-              rank,
-              note
-            });
-            showToast('تمت الإضافة إلى الجدول');
-          }
-
-          saveState();
-          resetCodeForm();
-          renderCodesTable();
-          renderRoster();
-        });
-      }
-
-      const cancelBtn = document.getElementById('code-cancel-btn');
-      if (cancelBtn) {
-        cancelBtn.addEventListener('click', resetCodeForm);
-      }
-
-      const reportForm = document.getElementById('report-form');
-      if (reportForm) {
-        reportForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (!hasOpAccess()) {
-            showToast('تسجيل البلاغ يتطلب باسورد العمليات أو الإدارة الكاملة');
-            openPasswordModal('op');
-            return;
-          }
-          const title = document.getElementById('report-title').value.trim();
-          const officer = document.getElementById('report-officer').value.trim();
-          if (!title || !officer) return;
-
-          appState.reports.unshift({
-            id: 'r-' + Date.now(),
-            title,
-            officer,
-            status: 'مسجل'
-          });
-          saveState();
-          reportForm.reset();
-          renderReports();
-          showToast('تم تسجيل البلاغ');
-        });
-      }
-
-      const fieldReportForm = document.getElementById('field-report-form');
-      if (fieldReportForm) {
-        fieldReportForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (!hasOpAccess()) {
-            showToast('إضافة التقرير تتطلب باسورد العمليات أو الإدارة الكاملة');
-            openPasswordModal('op');
-            return;
-          }
-          const title = document.getElementById('field-report-title').value.trim();
-          const author = document.getElementById('field-report-author').value.trim();
-          const type = document.getElementById('field-report-type').value;
-          const summary = document.getElementById('field-report-summary').value.trim();
-          if (!title || !author || !summary) return;
-
-          appState.fieldReports.unshift({
-            id: 'fr-' + Date.now(),
-            title,
-            author,
-            type,
-            summary,
-            date: new Date().toLocaleDateString('ar-SA')
-          });
-          saveState();
-          fieldReportForm.reset();
-          renderFieldReports();
-          showToast('تمت إضافة التقرير');
-        });
-      }
-
-      renderAll();
-    });
-  </script>
-</body>
-</html>
+            class="px-3 py-1 rounded-lg bg-
