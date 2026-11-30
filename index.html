@@ -4,171 +4,330 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>وحدة السوات</title>
-
-  <meta property="og:site_name" content="وحدة السوات" />
-  <meta property="og:title" content="وحدة السوات" />
-  <meta property="og:description" content="متابعة الميدان، المناصب، جدول الأكواد، البلاغات، والتقارير" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#0ea5e9" />
-
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: rgba(14, 165, 233, 0.25);
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
+    body {
       background-color: #090d16;
       color: #f1f5f9;
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
-    button, select, input, textarea {
-      touch-action: manipulation;
-    }
-    .tactical-bg {
-      background-image:
-        linear-gradient(to right, rgba(14, 165, 233, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(14, 165, 233, 0.035) 1px, transparent 1px);
-      background-size: 30px 30px;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+      font-family: 'Cairo', sans-serif;
     }
   </style>
 </head>
-<body class="tactical-bg min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Intro Start Screen -->
-  <div id="start-screen" class="fixed inset-0 z-50 bg-[#070b13]/95 backdrop-blur-sm tactical-bg flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-[#111827]/95 border border-sky-500/25 px-6 py-8 text-center shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col items-center justify-center gap-6">
-      <div class="relative w-32 h-32 rounded-3xl bg-gradient-to-b from-sky-500/15 via-slate-900/90 to-slate-950 border border-sky-400/40 shadow-[0_0_35px_rgba(14,165,233,0.18)] flex items-center justify-center">
-        <div class="absolute inset-1.5 rounded-2xl border border-sky-400/15 pointer-events-none"></div>
-        <svg class="w-20 h-20 text-sky-400 drop-shadow-[0_4px_12px_rgba(14,165,233,0.35)]" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M48 10L78 22V46C78 67.5 65.2 81.8 48 87C30.8 81.8 18 67.5 18 46V22L48 10Z" fill="rgba(14,165,233,0.12)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M48 17L71 26.2V45.5C71 62.4 61.1 73.6 48 78.2C34.9 73.6 25 62.4 25 45.5V26.2L48 17Z" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.45" stroke-linejoin="round"/>
-          <path d="M48 24L50.8 30.2L57.5 31L52.5 35.6L53.8 42.3L48 38.9L42.2 42.3L43.5 35.6L38.5 31L45.2 30.2L48 24Z" fill="currentColor" fill-opacity="0.9"/>
-          <path d="M31 53H65" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.7"/>
-          <path d="M36 61H60" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M42 68H54" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>
-        </svg>
-      </div>
+<body class="min-h-screen p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
 
-      <div class="space-y-1">
-        <span class="inline-block text-[11px] font-mono font-bold tracking-wider px-3 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">
-          SWAT
+    <!-- الشريط العلوي والصلاحيات -->
+    <header class="rounded-2xl bg-[#111827] border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span class="px-3 py-1 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/30 font-black text-sm">SWAT</span>
+        <h1 class="text-lg font-extrabold text-white">وحدة السوات</h1>
+        <span id="role-label" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
+          الوضع: زائر (عرض فقط)
         </span>
-        <h1 class="text-2xl font-extrabold text-white tracking-tight">وحدة السوات</h1>
       </div>
 
-      <button type="button" id="btn-start-portal" onclick="enterSwatPortal()"
-        class="w-full py-3.5 px-6 rounded-2xl bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-slate-950 font-black text-base tracking-wide transition-all shadow-lg shadow-sky-500/25 cursor-pointer">
-        START
+      <div class="flex items-center gap-2 flex-wrap">
+        <input id="pass-field" type="password" placeholder="اكتب الباسورد هنا..."
+          class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+        <button type="button" onclick="activateRole('op')"
+          class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+          دخول عمليات
+        </button>
+        <button type="button" onclick="activateRole('full')"
+          class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">
+          دخول إدارة كاملة
+        </button>
+        <button type="button" onclick="activateRole('guest')"
+          class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
+          خروج
+        </button>
+      </div>
+    </header>
+
+    <p id="msg-bar" class="text-xs sm:text-sm font-bold text-sky-300 min-h-[20px]"></p>
+
+    <!-- التبويبات -->
+    <nav class="flex items-center gap-2 flex-wrap">
+      <button type="button" id="btn-tab-codes" onclick="showSection('codes')"
+        class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer">
+        جدول الأكواد
       </button>
-    </div>
-  </div>
+      <button type="button" id="btn-tab-reports" onclick="showSection('reports')"
+        class="px-4 py-2 rounded-xl bg-[#111827] text-slate-300 border border-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+        البلاغات والتقارير
+      </button>
+      <button type="button" id="btn-tab-ranks" onclick="showSection('ranks')"
+        class="px-4 py-2 rounded-xl bg-[#111827] text-slate-300 border border-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+        الرتب والصلاحيات
+      </button>
+    </nav>
 
-  <!-- Password Modal -->
-  <div id="password-modal" class="hidden pointer-events-none fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if (event.target === this) closePasswordModal()">
-    <div class="w-full max-w-md rounded-2xl bg-[#111827] border border-slate-700/90 p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h3 id="pw-modal-title" class="text-base sm:text-lg font-extrabold text-white">إدخال باسورد الصلاحية</h3>
-          <p id="pw-modal-subtitle" class="text-xs text-slate-400 mt-0.5">أدخل الباسورد الخاص بالمستوى المطلوب</p>
-        </div>
-        <button type="button" onclick="closePasswordModal()"
-          class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer">
-          إغلاق
+    <!-- قسم جدول الأكواد -->
+    <section id="sec-codes" class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-extrabold text-white">جدول الأكواد</h2>
+        <button type="button" onclick="resetTable()"
+          class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer">
+          استعادة الجدول
         </button>
       </div>
 
-      <form id="password-form" class="space-y-3">
-        <input id="pw-input" type="password" required placeholder="اكتب الباسورد هنا..."
-          class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-        <p id="pw-error" class="hidden text-xs font-bold text-rose-400">الباسورد غير صحيح</p>
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button type="button" onclick="closePasswordModal()"
-            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-300 cursor-pointer">
-            إلغاء
-          </button>
-          <button type="submit"
-            class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer">
-            تأكيد الدخول
-          </button>
-        </div>
-      </form>
-    </div>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+        <input id="in-name" type="text" placeholder="الاسم"
+          class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
+        <input id="in-code" type="text" placeholder="الكود (مثال: S-1)"
+          class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
+        <select id="in-rank"
+          class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white">
+          <option value="مسؤول عام">مسؤول عام</option>
+          <option value="قائد">قائد</option>
+          <option value="نائب قائد">نائب قائد</option>
+          <option value="مساعد قائد">مساعد قائد</option>
+          <option value="ضابط">ضابط</option>
+          <option value="ضابط صف">ضابط صف</option>
+          <option value="فرد">فرد</option>
+        </select>
+        <button type="button" onclick="addRow()"
+          class="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm py-2 px-4 cursor-pointer">
+          إضافة للجدول
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-right border-collapse min-w-[540px]">
+          <thead>
+            <tr class="bg-slate-900 border-b border-slate-800 text-xs text-slate-400">
+              <th class="py-3 px-4">الاسم</th>
+              <th class="py-3 px-4">الكود</th>
+              <th class="py-3 px-4">الرتبة</th>
+              <th class="py-3 px-4">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="codes-body" class="divide-y divide-slate-800 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- قسم البلاغات والتقارير -->
+    <section id="sec-reports" class="hidden rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
+      <h2 class="text-base sm:text-lg font-extrabold text-white">رفع بلاغ أو تقرير</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <select id="rep-kind" class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white">
+          <option value="بلاغ">بلاغ عمليات</option>
+          <option value="تقرير">تقرير ميداني</option>
+        </select>
+        <input id="rep-by" type="text" placeholder="الاسم أو الكود"
+          class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
+        <button type="button" onclick="addReport()"
+          class="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm py-2 px-4 cursor-pointer">
+          إرسال
+        </button>
+      </div>
+      <input id="rep-body" type="text" placeholder="تفاصيل البلاغ أو التقرير..."
+        class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
+
+      <div id="reports-box" class="space-y-2.5"></div>
+    </section>
+
+    <!-- قسم الرتب والصلاحيات -->
+    <section id="sec-ranks" class="hidden rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-3">
+      <h2 class="text-base sm:text-lg font-extrabold text-white">نظام الصلاحيات</h2>
+      <p class="text-xs sm:text-sm text-slate-300">• <b>العمليات:</b> يرفع بلاغات وتقارير ويستعرض كل الأقسام فقط — ممنوع أي تعديل أو حذف في الجدول.</p>
+      <p class="text-xs sm:text-sm text-slate-300">• <b>الإدارة الكاملة:</b> يضيف ويعدل ويحذف في الجدول ويحذف البلاغات والتقارير.</p>
+    </section>
+
   </div>
 
-  <!-- Toast Banner -->
-  <div id="toast-box" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <script>
+    const PASSWORDS = { op: 'SWAT2026', full: 'ADMIN999' };
+    let currentRole = 'guest';
 
-  <!-- Main Workspace -->
-  <div id="main-workspace" class="relative z-10 flex-1 flex flex-col">
-    <header class="sticky top-0 z-30 bg-[#0d1322]/95 backdrop-blur border-b border-slate-800/90">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 font-black text-sm">
-            S
-          </div>
+    const defaultRows = [
+      { id: 1, name: 'فيصل الشراري', code: 'S-0', rank: 'مسؤول عام' },
+      { id: 2, name: 'ديفد المطيري', code: 'S-1', rank: 'قائد' },
+      { id: 3, name: 'خالد الشراري', code: 'S-2', rank: 'نائب قائد' },
+      { id: 4, name: 'رايد الجلاجل', code: 'S-3', rank: 'مساعد قائد' },
+      { id: 5, name: 'طارد المطارد', code: 'S-5', rank: 'ضابط' },
+      { id: 6, name: 'مشاري الحربي', code: 'S-4', rank: 'ضابط' },
+      { id: 7, name: 'يزيد المطارد', code: 'S-10+', rank: 'ضابط صف' },
+      { id: 8, name: 'مصطفى اوغلو', code: 'S-12', rank: 'فرد' },
+      { id: 9, name: 'ريغار ريد', code: 'S-11', rank: 'فرد' }
+    ];
+
+    let rowsData = JSON.parse(localStorage.getItem('swat_simple_rows') || 'null') || defaultRows.slice();
+    let reportsData = JSON.parse(localStorage.getItem('swat_simple_reports') || 'null') || [];
+
+    function notify(text) {
+      document.getElementById('msg-bar').textContent = text;
+    }
+
+    function saveAll() {
+      localStorage.setItem('swat_simple_rows', JSON.stringify(rowsData));
+      localStorage.setItem('swat_simple_reports', JSON.stringify(reportsData));
+    }
+
+    function activateRole(target) {
+      if (target === 'guest') {
+        currentRole = 'guest';
+        updateRoleBadge();
+        notify('تم الرجوع إلى وضع الزائر (عرض فقط).');
+        return;
+      }
+      const typed = document.getElementById('pass-field').value.trim();
+      if (target === 'op' && (typed === PASSWORDS.op || typed === PASSWORDS.full)) {
+        currentRole = typed === PASSWORDS.full ? 'full' : 'op';
+        document.getElementById('pass-field').value = '';
+        updateRoleBadge();
+        notify('تم تفعيل صلاحية العمليات: رفع بلاغات وتقارير واستعراض فقط بدون تعديل الجدول.');
+      } else if (target === 'full' && typed === PASSWORDS.full) {
+        currentRole = 'full';
+        document.getElementById('pass-field').value = '';
+        updateRoleBadge();
+        notify('تم تفعيل صلاحية الإدارة الكاملة.');
+      } else {
+        notify('الباسورد غير صحيح.');
+      }
+    }
+
+    function updateRoleBadge() {
+      const el = document.getElementById('role-label');
+      if (currentRole === 'full') {
+        el.textContent = 'الوضع: الإدارة الكاملة';
+        el.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
+      } else if (currentRole === 'op') {
+        el.textContent = 'الوضع: العمليات (بلاغات وتقارير فقط)';
+        el.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30';
+      } else {
+        el.textContent = 'الوضع: زائر (عرض فقط)';
+        el.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700';
+      }
+      drawReports();
+    }
+
+    function showSection(sec) {
+      ['codes', 'reports', 'ranks'].forEach(name => {
+        document.getElementById('sec-' + name).classList.toggle('hidden', name !== sec);
+        const btn = document.getElementById('btn-tab-' + name);
+        btn.className = name === sec
+          ? 'px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer'
+          : 'px-4 py-2 rounded-xl bg-[#111827] text-slate-300 border border-slate-800 text-xs sm:text-sm font-bold cursor-pointer';
+      });
+    }
+
+    function addRow() {
+      if (currentRole !== 'full') {
+        notify('ممنوع: صلاحية العمليات لا يمكنها التعديل أو الإضافة على الجدول.');
+        return;
+      }
+      const name = document.getElementById('in-name').value.trim();
+      const code = document.getElementById('in-code').value.trim();
+      const rank = document.getElementById('in-rank').value;
+      if (!name || !code) {
+        notify('أدخل الاسم والكود.');
+        return;
+      }
+      rowsData.push({ id: Date.now(), name, code, rank });
+      saveAll();
+      document.getElementById('in-name').value = '';
+      document.getElementById('in-code').value = '';
+      drawRows();
+      notify('تمت الإضافة للجدول.');
+    }
+
+    function deleteRow(id) {
+      if (currentRole !== 'full') {
+        notify('ممنوع: صلاحية العمليات لا يمكنها حذف أي صف من الجدول.');
+        return;
+      }
+      rowsData = rowsData.filter(r => r.id !== id);
+      saveAll();
+      drawRows();
+      notify('تم حذف الصف.');
+    }
+
+    function resetTable() {
+      if (currentRole !== 'full') {
+        notify('ممنوع: صلاحية العمليات لا يمكنها استعادة أو تعديل الجدول.');
+        return;
+      }
+      rowsData = defaultRows.slice();
+      saveAll();
+      drawRows();
+      notify('تمت استعادة الجدول.');
+    }
+
+    function addReport() {
+      if (currentRole !== 'op' && currentRole !== 'full') {
+        notify('سجل دخول بصلاحية العمليات أو الإدارة أولاً.');
+        return;
+      }
+      const kind = document.getElementById('rep-kind').value;
+      const by = document.getElementById('rep-by').value.trim();
+      const body = document.getElementById('rep-body').value.trim();
+      if (!by || !body) {
+        notify('أدخل الاسم/الكود والتفاصيل.');
+        return;
+      }
+      reportsData.unshift({ id: Date.now(), kind, by, body });
+      saveAll();
+      document.getElementById('rep-by').value = '';
+      document.getElementById('rep-body').value = '';
+      drawReports();
+      notify('تم إرسال ' + kind + '.');
+    }
+
+    function deleteReport(id) {
+      if (currentRole !== 'full') {
+        notify('حذف البلاغات والتقارير متاح للإدارة الكاملة فقط.');
+        return;
+      }
+      reportsData = reportsData.filter(r => r.id !== id);
+      saveAll();
+      drawReports();
+    }
+
+    function drawRows() {
+      const tbody = document.getElementById('codes-body');
+      tbody.innerHTML = rowsData.map(r => `
+        <tr>
+          <td class="py-2.5 px-4 font-bold text-white">${r.name}</td>
+          <td class="py-2.5 px-4 font-mono text-sky-300">${r.code}</td>
+          <td class="py-2.5 px-4 text-slate-300">${r.rank}</td>
+          <td class="py-2.5 px-4">
+            <button type="button" onclick="deleteRow(${r.id})"
+              class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
+              حذف
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function drawReports() {
+      const box = document.getElementById('reports-box');
+      if (!reportsData.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400">لا توجد بلاغات أو تقارير بعد.</p>';
+        return;
+      }
+      box.innerHTML = reportsData.map(item => `
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 flex items-center justify-between gap-2">
           <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-base sm:text-lg font-extrabold text-white">وحدة السوات</h2>
-              <span id="readiness-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                جاهز
-              </span>
-              <span id="access-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                زائر (عرض فقط)
-              </span>
-            </div>
-            <p class="text-xs text-slate-400">متابعة الميدان، المناصب، وجدول الأكواد</p>
+            <div class="text-xs sm:text-sm font-bold text-white">${item.kind} — ${item.by}</div>
+            <div class="text-xs text-slate-300 mt-0.5">${item.body}</div>
           </div>
+          <button type="button" onclick="deleteReport(${item.id})"
+            class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
+            حذف
+          </button>
         </div>
+      `).join('');
+    }
 
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
-            <button type="button" id="btn-login-op" onclick="openPasswordModal('op')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 transition cursor-pointer">
-              باسورد العمليات
-            </button>
-            <button type="button" id="btn-login-full" onclick="openPasswordModal('full')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition cursor-pointer">
-              باسورد الإدارة الكاملة
-            </button>
-            <button type="button" id="btn-logout-access" onclick="logoutAccess()"
-              class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 transition cursor-pointer">
-              خروج من الصلاحية
-            </button>
-          </div>
-
-          <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
-            <button type="button" data-readiness="جاهز" class="readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">جاهز</button>
-            <button type="button" data-readiness="استنفار" class="readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">استنفار</button>
-            <button type="button" data-readiness="مهمة جارية" class="readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">مهمة جارية</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 border-t border-slate-800/70 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button type="button" data-tab="codes" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          جدول الأكواد (<span id="count-codes">0</span>)
-        </button>
-        <button type="button" data-tab="roster" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          المناصب والقيادة (<span id="count-roster">0</span>)
-        </button>
-        <button type="button" data-tab="reports" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          البلاغات والعمليات (<span id="count-reports">0</span>)
-        </button>
-        <button type="button" data-tab="field-reports" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          التقارير (<span id="count-field-reports">0</span>)
-        </button>
+    drawRows();
+    drawReports();
+    updateRoleBadge();
+  </script>
+</body>
+</html>
