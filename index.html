@@ -1,14 +1,12 @@
-import os
-
-html_code = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>وحدة السوات — بوابة العمليات</title>
+  <title>وحدة السوات</title>
 
   <meta property="og:site_name" content="وحدة السوات" />
-  <meta property="og:title" content="وحدة السوات — بوابة العمليات" />
+  <meta property="og:title" content="وحدة السوات" />
   <meta property="og:description" content="متابعة الميدان، المناصب، جدول الأكواد، البلاغات، والتقارير" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
@@ -68,7 +66,7 @@ html_code = '''<!DOCTYPE html>
 
       <div class="space-y-1">
         <span class="inline-block text-[11px] font-mono font-bold tracking-wider px-3 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">
-          SWAT • العمليات
+          SWAT
         </span>
         <h1 class="text-2xl font-extrabold text-white tracking-tight">وحدة السوات</h1>
       </div>
@@ -315,8 +313,8 @@ html_code = '''<!DOCTYPE html>
       <section id="tab-permissions" class="tab-panel hidden space-y-5">
         <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white">الصلاحيات والباسوردات</h3>
-            <p class="text-xs text-slate-400">كل مستوى له باسورد وصلاحيات محددة — أدخل الباسورد لفتح الصلاحيات أو عدّل الباسوردات من الكود</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">الصلاحيات</h3>
+            <p class="text-xs text-slate-400">اختر مستوى الصلاحية وأدخل الباسورد الخاص به لفتح الإجراءات المسموحة</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -337,8 +335,8 @@ html_code = '''<!DOCTYPE html>
             <div class="rounded-2xl bg-slate-900/75 border border-sky-500/30 p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-sm sm:text-base font-extrabold text-sky-300">صلاحية العمليات</h4>
-                <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
-                  PASS: SWAT2026
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                  يتطلب باسورد
                 </span>
               </div>
               <ul class="space-y-1.5 text-xs text-slate-200">
@@ -355,8 +353,8 @@ html_code = '''<!DOCTYPE html>
             <div class="rounded-2xl bg-slate-900/75 border border-amber-500/30 p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-sm sm:text-base font-extrabold text-amber-300">صلاحية الإدارة الكاملة</h4>
-                <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
-                  PASS: ADMIN999
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                  يتطلب باسورد
                 </span>
               </div>
               <ul class="space-y-1.5 text-xs text-slate-200">
@@ -422,7 +420,7 @@ html_code = '''<!DOCTYPE html>
       }
     ];
 
-    const STORAGE_KEY = 'swat_portal_password_tiers_v1';
+    const STORAGE_KEY = 'swat_portal_password_tiers_v3';
     let pendingTier = null;
 
     function loadState() {
@@ -1020,9 +1018,4 @@ html_code = '''<!DOCTYPE html>
     });
   </script>
 </body>
-</html>'''
-
-with open('index.html', 'w', encoding='utf-8') as f:
-    f.write(html_code)
-
-print("Generated:", os.path.abspath('index.html'))
+</html>
