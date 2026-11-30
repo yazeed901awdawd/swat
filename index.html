@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة العمليات والبلاغات والتقارير</title>
+  <title>بوابة SWAT — العمليات والبلاغات والجدول</title>
   <style>
     :root {
-      --bg-main: #060b13;
-      --bg-card: #0b1626;
-      --bg-card-soft: #0f1f36;
-      --border-color: #193152;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-cyan: #18b5e8;
-      --accent-cyan-hover: #0e9ac9;
+      --bg: #050a12;
+      --card: #0a1424;
+      --card-2: #0f1d33;
+      --border: #172e4d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #18b5e8;
+      --cyan-d: #0d92bf;
       --danger: #ef4444;
-      --danger-hover: #dc2626;
       --success: #10b981;
     }
 
@@ -27,250 +26,217 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #0c1d33 0%, var(--bg-main) 65%);
-      color: var(--text-main);
+      background: radial-gradient(circle at top, #0b1b30 0%, var(--bg) 70%);
+      color: var(--text);
       min-height: 100vh;
-      padding: 28px 16px;
+      padding: 24px 14px;
     }
 
-    .container {
-      max-width: 1050px;
+    .wrap {
+      max-width: 1100px;
       margin: 0 auto;
     }
 
-    .top-bar {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 22px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
     }
 
-    .role-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .badge {
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       background: rgba(24, 181, 232, 0.14);
-      color: var(--accent-cyan);
+      color: var(--cyan);
       border: 1px solid rgba(24, 181, 232, 0.35);
     }
 
-    .role-badge.admin {
-      background: rgba(16, 185, 129, 0.14);
+    .badge.admin {
+      background: rgba(16, 185, 129, 0.15);
       color: var(--success);
-      border-color: rgba(16, 185, 129, 0.35);
+      border-color: rgba(16, 185, 129, 0.4);
     }
 
-    .top-actions {
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     button {
       cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
+      padding: 9px 15px;
       font-weight: 700;
-      transition: 0.2s ease;
+      font-size: 0.9rem;
+      transition: 0.2s;
     }
 
-    .btn-primary {
-      background: var(--accent-cyan);
+    .btn-cyan {
+      background: var(--cyan);
       color: #04101c;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-cyan-hover);
+    .btn-cyan:hover {
+      background: var(--cyan-d);
     }
 
-    .btn-secondary {
-      background: var(--bg-card-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
+    .btn-dark {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent-cyan);
+    .btn-dark:hover {
+      border-color: var(--cyan);
     }
 
-    .btn-danger {
+    .btn-red {
       background: var(--danger);
       color: #fff;
     }
 
-    .btn-danger:hover {
-      background: var(--danger-hover);
-    }
-
     .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      padding: 6px 11px;
+      font-size: 0.82rem;
     }
 
-    /* كرت صلاحية العمليات المطابق للصورة */
-    .permission-card {
-      max-width: 520px;
-      margin: 0 auto 26px auto;
-      background: linear-gradient(180deg, #0c1b30 0%, #091322 100%);
-      border: 1px solid #183254;
+    .ops-box {
+      max-width: 540px;
+      margin: 0 auto 22px;
+      background: linear-gradient(180deg, #0c1c32 0%, #081220 100%);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      padding: 20px;
     }
 
-    .permission-header {
+    .ops-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .permission-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .req-pass-tag {
-      background: #0d223b;
-      color: var(--accent-cyan);
-      border: 1px solid #1c446e;
+    .tag {
+      background: #0c223b;
+      color: var(--cyan);
+      border: 1px solid #1b426b;
       border-radius: 999px;
       padding: 4px 12px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
-    .permission-list {
+    .ops-list {
       list-style: none;
-      margin-bottom: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 18px;
       color: #dbeafe;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
-    .permission-list li::before {
+    .ops-list li::before {
       content: "• ";
-      color: var(--accent-cyan);
+      color: var(--cyan);
       font-weight: bold;
-      margin-left: 6px;
     }
 
-    .full-btn {
+    .w-full {
       width: 100%;
-      padding: 13px;
-      font-size: 1rem;
+      padding: 12px;
     }
 
-    /* التبويبات والأقسام */
     .tabs {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
-    .tab-btn {
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
     }
 
-    .tab-btn.active {
-      background: var(--accent-cyan);
+    .tab.active {
+      background: var(--cyan);
       color: #04101c;
-      border-color: var(--accent-cyan);
+      border-color: var(--cyan);
     }
 
     .panel {
       display: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
-      margin-bottom: 20px;
     }
 
     .panel.active {
       display: block;
     }
 
-    .panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .form-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     input, select, textarea {
       width: 100%;
-      background: var(--bg-main);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.95rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
+      font-size: 0.92rem;
     }
 
     textarea {
-      min-height: 85px;
+      min-height: 80px;
       resize: vertical;
+    }
+
+    .lock-note {
+      background: rgba(24, 181, 232, 0.1);
+      border: 1px solid rgba(24, 181, 232, 0.3);
+      color: #bae6fd;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.92rem;
+      margin-top: 14px;
+      font-size: 0.9rem;
     }
 
     th, td {
-      border: 1px solid var(--border-color);
-      padding: 10px 12px;
+      border: 1px solid var(--border);
+      padding: 10px;
       text-align: right;
     }
 
     th {
-      background: var(--bg-card-soft);
-      color: var(--accent-cyan);
-    }
-
-    .notice {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(24, 181, 232, 0.1);
-      border: 1px solid rgba(24, 181, 232, 0.3);
-      color: #bae6fd;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
+      background: var(--card-2);
+      color: var(--cyan);
     }
 
     .hidden {
@@ -279,90 +245,85 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- شريط الحالة والصلاحيات -->
-    <div class="top-bar">
-      <div>
-        <span id="roleBadge" class="role-badge">الوضع الحالي: زائر / قراءة فقط</span>
-      </div>
-      <div class="top-actions">
-        <button class="btn-secondary" onclick="openPassModal('operations')">دخول العمليات</button>
-        <button class="btn-secondary" onclick="openPassModal('admin')">دخول الإدارة (حذف الجدول)</button>
-        <button id="deleteTableBtn" class="btn-danger hidden" onclick="deleteMainTable()">حذف الجدول بالكامل</button>
+  <div class="wrap">
+    <div class="topbar">
+      <span id="roleBadge" class="badge">الوضع الحالي: زائر / قراءة فقط</span>
+      <div class="actions">
+        <button class="btn-dark" onclick="login('operations')">دخول العمليات</button>
+        <button class="btn-dark" onclick="login('admin')">دخول الإدارة</button>
+        <button id="deleteAllTableBtn" class="btn-red hidden" onclick="deleteTable()">حذف الجدول</button>
       </div>
     </div>
 
-    <!-- كرت صلاحية العمليات -->
-    <section class="permission-card">
-      <div class="permission-header">
-        <h1 class="permission-title">صلاحية العمليات</h1>
-        <span class="req-pass-tag">يتطلب باسورد</span>
+    <section class="ops-box">
+      <div class="ops-head">
+        <h2>صلاحية العمليات</h2>
+        <span class="tag">يتطلب باسورد</span>
       </div>
-      <ul class="permission-list">
+      <ul class="ops-list">
         <li>تسجيل البلاغات في تبويب البلاغات والعمليات</li>
         <li>إضافة التقارير في تبويب التقارير</li>
-        <li>استعراض باقي الأقسام والرتب</li>
+        <li>استعراض باقي الأقسام والرتب (بدون تعديل أو حذف للجدول)</li>
       </ul>
-      <button class="btn-primary full-btn" onclick="openPassModal('operations')">إدخال باسورد العمليات</button>
+      <button class="btn-cyan w-full" onclick="login('operations')">إدخال باسورد العمليات</button>
     </section>
 
-    <!-- أزرار التنقل بين التبويبات -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="reportsTab" onclick="switchTab('reportsTab', this)">البلاغات والتقارير</button>
-      <button class="tab-btn" data-tab="tableTab" onclick="switchTab('tableTab', this)">الجدول والأقسام</button>
+      <button class="tab active" onclick="openTab('reportsPanel', this)">البلاغات والتقارير</button>
+      <button class="tab" onclick="openTab('tablePanel', this)">الجدول والأقسام</button>
     </div>
 
-    <!-- تبويب البلاغات والتقارير -->
-    <section id="reportsTab" class="panel active">
-      <div class="panel-head">
-        <h2>تسجيل بلاغ أو تقرير جديد</h2>
-      </div>
-      <div class="notice">
-        صاحب صلاحية العمليات مخوّل برفع البلاغات والتقارير واستعراض الأقسام فقط، ولا يملك صلاحية حذف الجدول.
-      </div>
-
-      <form id="reportForm" onsubmit="addReportOrIncident(event)">
-        <div class="form-grid">
-          <select id="entryType" required>
+    <!-- قسم البلاغات والتقارير -->
+    <section id="reportsPanel" class="panel active">
+      <h3 style="margin-bottom: 12px;">رفع بلاغ أو تقرير</h3>
+      <form onsubmit="submitReport(event)">
+        <div class="grid">
+          <select id="repType">
             <option value="بلاغ">بلاغ عمليات</option>
-            <option value="تقرير">تقرير ميداني</option>
+            <option value="تقرير">تقرير</option>
           </select>
-          <input id="entryAuthor" type="text" placeholder="اسم مقدم البلاغ / التقرير" required />
-          <input id="entrySector" type="text" placeholder="القسم أو الرتبة" required />
+          <input id="repName" type="text" placeholder="الاسم / الكود" required />
+          <input id="repUnit" type="text" placeholder="الوحدة أو القسم" required />
         </div>
-        <textarea id="entryDetails" placeholder="اكتب تفاصيل البلاغ أو التقرير..." required></textarea>
-        <div style="margin-top: 12px;">
-          <button type="submit" class="btn-primary">إرسال وحفظ السجل</button>
+        <textarea id="repText" placeholder="اكتب نص البلاغ أو التقرير..." required></textarea>
+        <div style="margin-top: 10px;">
+          <button type="submit" class="btn-cyan">إرسال السجل</button>
         </div>
       </form>
 
-      <div style="overflow-x: auto; margin-top: 20px;">
+      <div style="overflow-x: auto;">
         <table>
           <thead>
             <tr>
               <th>النوع</th>
-              <th>مقدم السجل</th>
-              <th>القسم / الرتبة</th>
-              <th>التفاصيل</th>
+              <th>الاسم / الكود</th>
+              <th>الوحدة / القسم</th>
+              <th>النص</th>
               <th>الوقت</th>
             </tr>
           </thead>
-          <tbody id="reportsTableBody"></tbody>
+          <tbody id="reportsBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- تبويب الجدول والأقسام -->
-    <section id="tableTab" class="panel">
-      <div class="panel-head">
-        <h2>جدول الأقسام والرتب</h2>
-        <button id="adminDeleteTableBtn" class="btn-danger btn-sm hidden" onclick="deleteMainTable()">حذف الجدول</button>
+    <!-- قسم الجدول -->
+    <section id="tablePanel" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h3>جدول الأقسام والرتب</h3>
+        <button id="panelDeleteTableBtn" class="btn-red btn-sm hidden" onclick="deleteTable()">حذف الجدول</button>
       </div>
 
-      <div id="adminAddRowBox" class="form-grid hidden">
-        <input id="rowUnit" type="text" placeholder="اسم القسم / الوحدة" />
-        <input id="rowRank" type="text" placeholder="الرتبة / المسؤول" />
-        <button type="button" class="btn-primary" onclick="addTableRow()">إضافة صف للجدول</button>
+      <div id="opsTableLockNote" class="lock-note" style="margin-top:10px;">
+        صلاحية العمليات مخصصة لرفع البلاغات والتقارير واستعراض الجدول فقط؛ التعديل والحذف مقفلان على الجدول.
+      </div>
+
+      <!-- أدوات الإدارة فقط (تعديل / إضافة / حذف) -->
+      <div id="adminTableTools" class="grid hidden" style="margin-top:12px;">
+        <input id="newDept" type="text" placeholder="القسم / الوحدة" />
+        <input id="newRank" type="text" placeholder="الرتبة" />
+        <input id="newFreq" type="text" placeholder="التردد / الكود" />
+        <button type="button" class="btn-cyan" onclick="addRow()">إضافة صف</button>
       </div>
 
       <div style="overflow-x: auto;">
@@ -371,8 +332,9 @@
             <tr>
               <th>#</th>
               <th>القسم / الوحدة</th>
-              <th>الرتبة / المسؤول</th>
-              <th id="rowActionsHeader" class="hidden">إدارة</th>
+              <th>الرتبة</th>
+              <th>التردد / الكود</th>
+              <th id="thAction" class="hidden">تحكم الإدارة</th>
             </tr>
           </thead>
           <tbody id="mainTableBody"></tbody>
@@ -382,255 +344,254 @@
   </div>
 
   <script>
-    // إعداد كلمات المرور (يمكنك تغييرها حسب رغبتك)
-    const PASSWORDS = {
+    const PASS = {
       operations: '1234',
       admin: '9999'
     };
 
-    // حالة الصلاحيات الحالية: 'guest' | 'operations' | 'admin'
-    const authState = {
-      role: 'guest',
-      canSubmitReports: false,
-      canDeleteTable: false,
-      canDeleteRows: false
+    const state = {
+      role: 'guest' // 'guest' | 'operations' | 'admin'
     };
 
-    // بيانات افتراضية
-    const defaultRows = [
-      { id: 1, unit: 'العمليات والميدان', rank: 'قائد العمليات' },
-      { id: 2, unit: 'البلاغات والتوثيق', rank: 'مسؤول البلاغات' },
-      { id: 3, unit: 'الإدارة والرقابة', rank: 'الإدارة العليا' }
+    const initialRows = [
+      { id: 1, dept: 'العمليات الخاصة SWAT', rank: 'قائد', freq: 'CH-01' },
+      { id: 2, dept: 'الميدان والمداهمات', rank: 'نائب قائد', freq: 'CH-02' },
+      { id: 3, dept: 'الإسناد والتوثيق', rank: 'ضابط', freq: 'CH-03' }
     ];
 
-    function loadState() {
-      const savedRows = localStorage.getItem('portal_main_table');
-      const savedReports = localStorage.getItem('portal_reports_list');
-      return {
-        rows: savedRows ? JSON.parse(savedRows) : [...defaultRows],
-        reports: savedReports ? JSON.parse(savedReports) : []
-      };
+    function getRows() {
+      const saved = localStorage.getItem('swat_rows_v1');
+      return saved ? JSON.parse(saved) : [...initialRows];
     }
 
-    function saveRows(rows) {
-      localStorage.setItem('portal_main_table', JSON.stringify(rows));
+    function setRows(rows) {
+      localStorage.setItem('swat_rows_v1', JSON.stringify(rows));
     }
 
-    function saveReports(reports) {
-      localStorage.setItem('portal_reports_list', JSON.stringify(reports));
+    function getReports() {
+      const saved = localStorage.getItem('swat_reports_v1');
+      return saved ? JSON.parse(saved) : [];
     }
 
-    function openPassModal(targetRole) {
-      const label = targetRole === 'admin' ? 'باسورد الإدارة العليا' : 'باسورد العمليات';
-      const entered = prompt(`أدخل ${label}:`);
-      if (entered === null) return;
+    function setReports(list) {
+      localStorage.setItem('swat_reports_v1', JSON.stringify(list));
+    }
 
-      if (targetRole === 'operations' && entered === PASSWORDS.operations) {
-        setRole('operations');
-        alert('تم تفعيل صلاحية العمليات: يمكنك رفع البلاغات والتقارير واستعراض الأقسام فقط.');
-      } else if (targetRole === 'admin' && entered === PASSWORDS.admin) {
-        setRole('admin');
-        alert('تم تفعيل صلاحية الإدارة العليا.');
+    function canModifyTable() {
+      // صلاحية العمليات ممنوع عليها التعديل أو الحذف نهائياً
+      return state.role === 'admin';
+    }
+
+    function login(type) {
+      const input = prompt(type === 'admin' ? 'أدخل باسورد الإدارة:' : 'أدخل باسورد العمليات:');
+      if (input === null) return;
+
+      if (type === 'operations' && input === PASS.operations) {
+        state.role = 'operations';
+        alert('تم الدخول بصلاحية العمليات (بلاغات وتقارير واستعراض فقط بدون تعديل أو حذف للجدول).');
+      } else if (type === 'admin' && input === PASS.admin) {
+        state.role = 'admin';
+        alert('تم الدخول بصلاحية الإدارة.');
       } else {
         alert('الباسورد غير صحيح.');
+        return;
       }
+      refreshUI();
     }
 
-    // ضبط الصلاحيات بدقة: صلاحية العمليات لا تملك أي صلاحية حذف
-    function setRole(role) {
-      authState.role = role;
-
-      if (role === 'operations') {
-        authState.canSubmitReports = true;
-        authState.canDeleteTable = false;
-        authState.canDeleteRows = false;
-      } else if (role === 'admin') {
-        authState.canSubmitReports = true;
-        authState.canDeleteTable = true;
-        authState.canDeleteRows = true;
-      } else {
-        authState.canSubmitReports = false;
-        authState.canDeleteTable = false;
-        authState.canDeleteRows = false;
-      }
-
-      renderPermissionsUI();
-      renderAll();
-    }
-
-    function renderPermissionsUI() {
+    function refreshUI() {
       const badge = document.getElementById('roleBadge');
-      const topDeleteBtn = document.getElementById('deleteTableBtn');
-      const tabDeleteBtn = document.getElementById('adminDeleteTableBtn');
-      const addRowBox = document.getElementById('adminAddRowBox');
-      const actionsHeader = document.getElementById('rowActionsHeader');
+      const adminTools = document.getElementById('adminTableTools');
+      const thAction = document.getElementById('thAction');
+      const delAll1 = document.getElementById('deleteAllTableBtn');
+      const delAll2 = document.getElementById('panelDeleteTableBtn');
+      const lockNote = document.getElementById('opsTableLockNote');
 
       badge.classList.remove('admin');
 
-      if (authState.role === 'operations') {
-        badge.textContent = 'الوضع الحالي: صلاحية العمليات (بلاغات وتقارير فقط - بدون حذف)';
-      } else if (authState.role === 'admin') {
-        badge.textContent = 'الوضع الحالي: الإدارة العليا';
+      if (state.role === 'admin') {
+        badge.textContent = 'الوضع الحالي: الإدارة (تعديل وحذف الجدول متاح)';
         badge.classList.add('admin');
+        adminTools.classList.remove('hidden');
+        thAction.classList.remove('hidden');
+        delAll1.classList.remove('hidden');
+        delAll2.classList.remove('hidden');
+        lockNote.classList.add('hidden');
+      } else if (state.role === 'operations') {
+        badge.textContent = 'الوضع الحالي: العمليات (بلاغات وتقارير فقط - ممنوع تعديل/حذف الجدول)';
+        adminTools.classList.add('hidden');
+        thAction.classList.add('hidden');
+        delAll1.classList.add('hidden');
+        delAll2.classList.add('hidden');
+        lockNote.classList.remove('hidden');
       } else {
         badge.textContent = 'الوضع الحالي: زائر / قراءة فقط';
+        adminTools.classList.add('hidden');
+        thAction.classList.add('hidden');
+        delAll1.classList.add('hidden');
+        delAll2.classList.add('hidden');
+        lockNote.classList.remove('hidden');
       }
 
-      // إظهار أزرار الحذف وإدارة الجدول فقط لمن يملك صلاحية الإدارة
-      const showAdminControls = authState.role === 'admin' && authState.canDeleteTable;
-      topDeleteBtn.classList.toggle('hidden', !showAdminControls);
-      tabDeleteBtn.classList.toggle('hidden', !showAdminControls);
-      addRowBox.classList.toggle('hidden', !showAdminControls);
-      actionsHeader.classList.toggle('hidden', !showAdminControls);
+      renderReports();
+      renderTable();
     }
 
-    function switchTab(tabId, btnEl) {
+    function openTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      if (btnEl) btnEl.classList.add('active');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
     }
 
-    function addReportOrIncident(e) {
+    function submitReport(e) {
       e.preventDefault();
-      if (!authState.canSubmitReports) {
-        alert('يرجى إدخال باسورد العمليات أو الإدارة أولاً لإرسال البلاغات والتقارير.');
+      if (state.role !== 'operations' && state.role !== 'admin') {
+        alert('سجل دخول بباسورد العمليات أو الإدارة أولاً لرفع البلاغات والتقارير.');
         return;
       }
 
-      const type = document.getElementById('entryType').value;
-      const author = document.getElementById('entryAuthor').value.trim();
-      const sector = document.getElementById('entrySector').value.trim();
-      const details = document.getElementById('entryDetails').value.trim();
-
-      const data = loadState();
-      data.reports.unshift({
-        type,
-        author,
-        sector,
-        details,
+      const list = getReports();
+      list.unshift({
+        type: document.getElementById('repType').value,
+        name: document.getElementById('repName').value.trim(),
+        unit: document.getElementById('repUnit').value.trim(),
+        text: document.getElementById('repText').value.trim(),
         time: new Date().toLocaleString('ar-SA')
       });
 
-      saveReports(data.reports);
+      setReports(list);
       e.target.reset();
       renderReports();
-      alert(`تم حفظ ${type} بنجاح.`);
+      alert('تم إرسال البلاغ/التقرير بنجاح.');
     }
 
-    function addTableRow() {
-      if (authState.role !== 'admin' || !authState.canDeleteRows) {
-        alert('غير مصرح لك بتعديل الجدول.');
+    function addRow() {
+      if (!canModifyTable()) {
+        alert('غير مسموح لصلاحية العمليات بالتعديل على الجدول.');
         return;
       }
 
-      const unitInput = document.getElementById('rowUnit');
-      const rankInput = document.getElementById('rowRank');
-      const unit = unitInput.value.trim();
-      const rank = rankInput.value.trim();
-
-      if (!unit || !rank) {
-        alert('أدخل اسم القسم والرتبة.');
+      const dept = document.getElementById('newDept').value.trim();
+      const rank = document.getElementById('newRank').value.trim();
+      const freq = document.getElementById('newFreq').value.trim();
+      if (!dept || !rank) {
+        alert('اكتب القسم والرتبة.');
         return;
       }
 
-      const data = loadState();
-      data.rows.push({
-        id: Date.now(),
-        unit,
-        rank
-      });
+      const rows = getRows();
+      rows.push({ id: Date.now(), dept, rank, freq: freq || '-' });
+      setRows(rows);
 
-      saveRows(data.rows);
-      unitInput.value = '';
-      rankInput.value = '';
-      renderMainTable();
+      document.getElementById('newDept').value = '';
+      document.getElementById('newRank').value = '';
+      document.getElementById('newFreq').value = '';
+      renderTable();
+    }
+
+    function editRow(id) {
+      if (!canModifyTable()) {
+        alert('مرفوض: صلاحية العمليات لا يمكنها التعديل على الجدول.');
+        return;
+      }
+
+      const rows = getRows();
+      const target = rows.find(r => r.id === id);
+      if (!target) return;
+
+      const dept = prompt('تعديل القسم / الوحدة:', target.dept);
+      if (dept === null) return;
+      const rank = prompt('تعديل الرتبة:', target.rank);
+      if (rank === null) return;
+      const freq = prompt('تعديل التردد / الكود:', target.freq);
+      if (freq === null) return;
+
+      target.dept = dept.trim() || target.dept;
+      target.rank = rank.trim() || target.rank;
+      target.freq = freq.trim() || '-';
+
+      setRows(rows);
+      renderTable();
     }
 
     function deleteRow(id) {
-      // حماية صارمة: منع صاحب صلاحية العمليات من حذف أي صف
-      if (authState.role !== 'admin' || !authState.canDeleteRows) {
-        alert('مرفوض: صلاحية العمليات لا تسمح بالحذف.');
+      if (!canModifyTable()) {
+        alert('مرفوض: صلاحية العمليات لا يمكنها حذف أي صف من الجدول.');
         return;
       }
 
-      const data = loadState();
-      data.rows = data.rows.filter(r => r.id !== id);
-      saveRows(data.rows);
-      renderMainTable();
+      const rows = getRows().filter(r => r.id !== id);
+      setRows(rows);
+      renderTable();
     }
 
-    function deleteMainTable() {
-      // حماية صارمة: منع صاحب صلاحية العمليات من حذف الجدول نهائياً
-      if (authState.role !== 'admin' || !authState.canDeleteTable) {
-        alert('مرفوض: صلاحية العمليات مقتصرة على رفع التقارير والبلاغات فقط ولا يمكنها حذف الجدول.');
+    function deleteTable() {
+      if (!canModifyTable()) {
+        alert('مرفوض: صلاحية العمليات لا يمكنها حذف الجدول.');
         return;
       }
 
-      const confirmed = confirm('هل أنت متأكد من حذف بيانات الجدول بالكامل؟');
-      if (!confirmed) return;
-
-      saveRows([]);
-      renderMainTable();
-      alert('تم حذف بيانات الجدول.');
+      if (!confirm('تأكيد حذف الجدول بالكامل؟')) return;
+      setRows([]);
+      renderTable();
     }
 
     function renderReports() {
-      const tbody = document.getElementById('reportsTableBody');
-      const { reports } = loadState();
+      const tbody = document.getElementById('reportsBody');
+      const list = getReports();
 
-      if (!reports.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8;">لا توجد بلاغات أو تقارير مسجلة حالياً.</td></tr>';
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8;">لا توجد بلاغات أو تقارير بعد.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = reports.map(item => `
+      tbody.innerHTML = list.map(item => `
         <tr>
-          <td>${escapeHtml(item.type)}</td>
-          <td>${escapeHtml(item.author)}</td>
-          <td>${escapeHtml(item.sector)}</td>
-          <td>${escapeHtml(item.details)}</td>
-          <td>${escapeHtml(item.time)}</td>
+          <td>${esc(item.type)}</td>
+          <td>${esc(item.name)}</td>
+          <td>${esc(item.unit)}</td>
+          <td>${esc(item.text)}</td>
+          <td>${esc(item.time)}</td>
         </tr>
       `).join('');
     }
 
-    function renderMainTable() {
+    function renderTable() {
       const tbody = document.getElementById('mainTableBody');
-      const { rows } = loadState();
-      const isAdmin = authState.role === 'admin' && authState.canDeleteRows;
+      const rows = getRows();
+      const adminMode = canModifyTable();
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 4 : 3}" style="text-align:center;color:#94a3b8;">الجدول فارغ حالياً.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${adminMode ? 5 : 4}" style="text-align:center;color:#94a3b8;">الجدول فارغ.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = rows.map((row, idx) => `
+      tbody.innerHTML = rows.map((r, i) => `
         <tr>
-          <td>${idx + 1}</td>
-          <td>${escapeHtml(row.unit)}</td>
-          <td>${escapeHtml(row.rank)}</td>
-          ${isAdmin ? `<td><button class="btn-danger btn-sm" onclick="deleteRow(${row.id})">حذف الصف</button></td>` : ''}
+          <td>${i + 1}</td>
+          <td>${esc(r.dept)}</td>
+          <td>${esc(r.rank)}</td>
+          <td>${esc(r.freq)}</td>
+          ${adminMode ? `
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-dark btn-sm" onclick="editRow(${r.id})">تعديل</button>
+              <button class="btn-red btn-sm" onclick="deleteRow(${r.id})">حذف</button>
+            </td>
+          ` : ''}
         </tr>
       `).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str)
+    function esc(v) {
+      return String(v)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    function renderAll() {
-      renderReports();
-      renderMainTable();
-    }
-
-    // تشغيل أولي
-    renderPermissionsUI();
-    renderAll();
+    refreshUI();
   </script>
 </body>
 </html>
