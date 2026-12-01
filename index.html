@@ -1,335 +1,7 @@
-import os
+with open('/home/bard/index-v6.html', 'r', encoding='utf-8') as f:
+    src = f.read()
 
-html_code = '''<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>وحدة السوات</title>
-
-  <meta property="og:site_name" content="وحدة السوات" />
-  <meta property="og:title" content="وحدة السوات" />
-  <meta property="og:description" content="متابعة الميدان، المناصب، جدول الأكواد، البلاغات، التقارير، وقائمة المطلوبين" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#0ea5e9" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: rgba(14, 165, 233, 0.25);
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #090d16;
-      color: #f1f5f9;
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
-    button, select, input, textarea {
-      touch-action: manipulation;
-    }
-    .tactical-bg {
-      background-image:
-        linear-gradient(to right, rgba(14, 165, 233, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(14, 165, 233, 0.035) 1px, transparent 1px);
-      background-size: 30px 30px;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
-</head>
-<body class="tactical-bg min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Intro Start Screen -->
-  <div id="start-screen" class="fixed inset-0 z-50 bg-[#070b13]/95 backdrop-blur-sm tactical-bg flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-[#111827]/95 border border-sky-500/25 px-6 py-8 text-center shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col items-center justify-center gap-6">
-      <div class="relative w-32 h-32 rounded-3xl bg-gradient-to-b from-sky-500/15 via-slate-900/90 to-slate-950 border border-sky-400/40 shadow-[0_0_35px_rgba(14,165,233,0.18)] flex items-center justify-center">
-        <div class="absolute inset-1.5 rounded-2xl border border-sky-400/15 pointer-events-none"></div>
-        <svg class="w-20 h-20 text-sky-400 drop-shadow-[0_4px_12px_rgba(14,165,233,0.35)]" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M48 10L78 22V46C78 67.5 65.2 81.8 48 87C30.8 81.8 18 67.5 18 46V22L48 10Z" fill="rgba(14,165,233,0.12)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M48 17L71 26.2V45.5C71 62.4 61.1 73.6 48 78.2C34.9 73.6 25 62.4 25 45.5V26.2L48 17Z" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.45" stroke-linejoin="round"/>
-          <path d="M48 24L50.8 30.2L57.5 31L52.5 35.6L53.8 42.3L48 38.9L42.2 42.3L43.5 35.6L38.5 31L45.2 30.2L48 24Z" fill="currentColor" fill-opacity="0.9"/>
-          <path d="M31 53H65" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.7"/>
-          <path d="M36 61H60" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M42 68H54" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>
-        </svg>
-      </div>
-
-      <div class="space-y-1">
-        <span class="inline-block text-[11px] font-mono font-bold tracking-wider px-3 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">
-          SWAT
-        </span>
-        <h1 class="text-2xl font-extrabold text-white tracking-tight">وحدة السوات</h1>
-      </div>
-
-      <button type="button" id="btn-start-portal" onclick="enterSwatPortal()"
-        class="w-full py-3.5 px-6 rounded-2xl bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-slate-950 font-black text-base tracking-wide transition-all shadow-lg shadow-sky-500/25 cursor-pointer">
-        START
-      </button>
-    </div>
-  </div>
-
-  <!-- Password Modal -->
-  <div id="password-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-[#111827] border border-slate-700/90 p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h3 id="pw-modal-title" class="text-base sm:text-lg font-extrabold text-white">إدخال باسورد الصلاحية</h3>
-          <p id="pw-modal-subtitle" class="text-xs text-slate-400 mt-0.5">أدخل الباسورد الخاص بالمستوى المطلوب</p>
-        </div>
-        <button type="button" onclick="closePasswordModal()"
-          class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer">
-          إغلاق
-        </button>
-      </div>
-
-      <form id="password-form" class="space-y-3">
-        <input id="pw-input" type="password" required placeholder="اكتب الباسورد هنا..."
-          class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-        <p id="pw-error" class="hidden text-xs font-bold text-rose-400">الباسورد غير صحيح</p>
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button type="button" onclick="closePasswordModal()"
-            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-300 cursor-pointer">
-            إلغاء
-          </button>
-          <button type="submit"
-            class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer">
-            تأكيد الدخول
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Toast Banner -->
-  <div id="toast-box" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Main Workspace -->
-  <div id="main-workspace" class="flex-1 flex flex-col">
-    <header class="sticky top-0 z-30 bg-[#0d1322]/95 backdrop-blur border-b border-slate-800/90">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 font-black text-sm">
-            S
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-base sm:text-lg font-extrabold text-white">وحدة السوات</h2>
-              <span id="readiness-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                جاهز
-              </span>
-              <span id="access-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                زائر (عرض فقط)
-              </span>
-              <span id="sync-status-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/25">
-                جاري المزامنة...
-              </span>
-            </div>
-            <p class="text-xs text-slate-400">متابعة الميدان، المناصب، وجدول الأكواد</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
-            <button type="button" id="btn-login-op" onclick="openPasswordModal('op')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 transition cursor-pointer">
-              باسورد العمليات
-            </button>
-            <button type="button" id="btn-login-full" onclick="openPasswordModal('full')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition cursor-pointer">
-              باسورد الإدارة الكاملة
-            </button>
-            <button type="button" id="btn-logout-access" onclick="logoutAccess()"
-              class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 transition cursor-pointer">
-              خروج من الصلاحية
-            </button>
-          </div>
-
-          <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
-            <button type="button" data-readiness="جاهز" class="readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">جاهز</button>
-            <button type="button" data-readiness="استنفار" class="readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">استنفار</button>
-            <button type="button" data-readiness="مهمة جارية" class="readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">مهمة جارية</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 border-t border-slate-800/70 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button type="button" data-tab="codes" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          جدول الأكواد (<span id="count-codes">0</span>)
-        </button>
-        <button type="button" data-tab="roster" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          المناصب والقيادة (<span id="count-roster">0</span>)
-        </button>
-        <button type="button" data-tab="reports" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          البلاغات والعمليات (<span id="count-reports">0</span>)
-        </button>
-        <button type="button" data-tab="field-reports" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          التقارير (<span id="count-field-reports">0</span>)
-        </button>
-        <button type="button" data-tab="wanted" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          قائمة المطلوبين (<span id="count-wanted">0</span>)
-        </button>
-        <button type="button" data-tab="permissions" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
-          الصلاحيات
-        </button>
-      </div>
-    </header>
-
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
-      <!-- TAB 1: CODES TABLE -->
-      <section id="tab-codes" class="tab-panel space-y-5">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <div>
-              <h3 class="text-base sm:text-lg font-extrabold text-white">جدول السوات والأكواد</h3>
-              <p class="text-xs text-slate-400">مرتب حسب تسلسل الرتب من الأعلى إلى الأدنى — التعديل والحذف يتطلبان باسورد الإدارة الكاملة</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="code-search" type="text" placeholder="ابحث بالاسم أو الكود أو الرتبة..."
-                class="w-full sm:w-64 rounded-xl bg-slate-900 border border-slate-700/80 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-              <button type="button" id="btn-reset-defaults"
-                class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 whitespace-nowrap cursor-pointer">
-                استعادة الجدول
-              </button>
-            </div>
-          </div>
-
-          <form id="code-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-900/60 border border-slate-800/90 rounded-2xl p-3.5 mb-5">
-            <input type="hidden" id="code-edit-id" />
-            <input id="code-name" type="text" required placeholder="الاسم (مثال: فيصل الشراري)"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-            <input id="code-tag" type="text" required placeholder="الكود (مثال: S-0)"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm font-mono text-sky-300 placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-            <select id="code-rank"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
-              <option value="مسؤول عام">مسؤول عام</option>
-              <option value="قائد">قائد</option>
-              <option value="نائب قائد">نائب قائد</option>
-              <option value="مساعد قائد">مساعد قائد</option>
-              <option value="ضابط">ضابط</option>
-              <option value="ضابط صف">ضابط صف</option>
-              <option value="فرد">فرد</option>
-            </select>
-            <input id="code-note" type="text" placeholder="الملاحظات"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-            <div class="flex items-center gap-2">
-              <button type="submit" id="code-submit-btn"
-                class="flex-1 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm py-2 px-3 transition cursor-pointer">
-                إضافة للجدول
-              </button>
-              <button type="button" id="code-cancel-btn"
-                class="hidden rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs py-2 px-3 cursor-pointer">
-                إلغاء
-              </button>
-            </div>
-          </form>
-
-          <div class="overflow-x-auto rounded-2xl border border-slate-800">
-            <table class="w-full text-right border-collapse min-w-[640px]">
-              <thead>
-                <tr class="bg-slate-900/95 border-b border-slate-800 text-xs text-slate-400">
-                  <th class="py-3 px-4 font-bold">اسم العنصر / الضابط</th>
-                  <th class="py-3 px-4 font-bold">الكود المخصص</th>
-                  <th class="py-3 px-4 font-bold">الرتبة / المنصب</th>
-                  <th class="py-3 px-4 font-bold">الحالة / ملاحظات</th>
-                  <th class="py-3 px-4 font-bold">الإجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="codes-tbody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: RANKS & LEADERSHIP -->
-      <section id="tab-roster" class="tab-panel hidden space-y-5">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white">المناصب والقيادة</h3>
-            <p class="text-xs text-slate-400">تسلسل الرتب المعتمدة في السوات ومهام كل منصب</p>
-          </div>
-          <div id="roster-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: REPORTS -->
-      <section id="tab-reports" class="tab-panel hidden space-y-5">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white">البلاغات والعمليات</h3>
-            <p class="text-xs text-slate-400">تسجيل البلاغات متاح بباسورد العمليات أو الإدارة الكاملة — وحذفها يتطلب باسورد الإدارة الكاملة</p>
-          </div>
-
-          <form id="report-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-3.5">
-            <input id="report-title" type="text" required placeholder="عنوان البلاغ أو العملية"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-            <input id="report-officer" type="text" required placeholder="المسؤول / الرافع للبلاغ"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-            <button type="submit"
-              class="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm py-2 px-4 transition cursor-pointer">
-              تسجيل بلاغ
-            </button>
-          </form>
-
-          <div id="reports-list" class="space-y-3"></div>
-        </div>
-      </section>
-
-      <!-- TAB 4: FIELD REPORTS -->
-      <section id="tab-field-reports" class="tab-panel hidden space-y-5">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white">التقارير</h3>
-            <p class="text-xs text-slate-400">إضافة التقارير متاحة بباسورد العمليات أو الإدارة الكاملة — وحذفها يتطلب باسورد الإدارة الكاملة</p>
-          </div>
-
-          <form id="field-report-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-3.5">
-            <input id="field-report-title" type="text" required placeholder="عنوان التقرير (مثال: تقرير مداهمة)"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-            <input id="field-report-author" type="text" required placeholder="معد التقرير / الكود (مثال: S-5)"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-            <select id="field-report-type"
-              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
-              <option value="تقرير عملية">تقرير عملية</option>
-              <option value="تقرير جاهزية">تقرير جاهزية</option>
-              <option value="تقرير تحقيق">تقرير تحقيق</option>
-            </select>
-            <button type="submit"
-              class="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm py-2 px-4 transition cursor-pointer">
-              إضافة تقرير
-            </button>
-            <input id="field-report-summary" type="text" required placeholder="ملخص التقرير أو تفاصيله"
-              class="sm:col-span-2 lg:col-span-4 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-          </form>
-
-          <div id="field-reports-list" class="space-y-3"></div>
-        </div>
-      </section>
-
-      <!-- TAB 5: WANTED LIST -->
-      <section id="tab-wanted" class="tab-panel hidden space-y-5">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="text-base sm:text-lg font-extrabold text-white">قائمة المطلوبين</h3>
-              <p class="text-xs text-slate-400">إضافة المطلوبين وتغيير حالتهم متاح بباسورد العمليات أو الإدارة الكاملة — والحذف يتطلب باسورد الإدارة الكاملة</p>
-            </div>
-            <input id="wanted-search" type="text" placeholder="ابحث بالاسم أو التهمة أو الموقع..."
-              class="w-full sm:w-64 rounded-xl bg-slate-900 border border-slate-700/80 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-          </div>
-
-          <form id="wanted-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-3.5">
+old_form = '''          <form id="wanted-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-3.5">
             <input id="wanted-name" type="text" required placeholder="اسم المطلوب (مثال: Enzo Kenzo)"
               class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
             <select id="wanted-threat"
@@ -346,684 +18,48 @@ html_code = '''<!DOCTYPE html>
             </button>
             <input id="wanted-charge" type="text" required placeholder="التهمة أو سبب المطلوبية"
               class="sm:col-span-2 lg:col-span-4 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-          </form>
+          </form>'''
 
-          <div id="wanted-list" class="space-y-3"></div>
-        </div>
-      </section>
-
-      <!-- TAB 6: PERMISSIONS -->
-      <section id="tab-permissions" class="tab-panel hidden space-y-5">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white">الصلاحيات</h3>
-            <p class="text-xs text-slate-400">اختر مستوى الصلاحية وأدخل الباسورد الخاص به لفتح الإجراءات المسموحة</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm sm:text-base font-extrabold text-white">زائر (بدون باسورد)</h4>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                  عرض فقط
-                </span>
-              </div>
-              <ul class="space-y-1.5 text-xs text-slate-300">
-                <li>• استعراض جدول الأكواد والمناصب والقيادة</li>
-                <li>• قراءة البلاغات والتقارير وقائمة المطلوبين</li>
-                <li>• لا يمكن الإضافة أو التعديل أو الحذف بدون باسورد</li>
-              </ul>
-            </div>
-
-            <div class="rounded-2xl bg-slate-900/75 border border-sky-500/30 p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm sm:text-base font-extrabold text-sky-300">صلاحية العمليات</h4>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
-                  يتطلب باسورد
-                </span>
-              </div>
-              <ul class="space-y-1.5 text-xs text-slate-200">
-                <li>• تسجيل البلاغات وإضافة التقارير والمطلوبين</li>
-                <li>• تحديث حالة المطلوبين (مطلوب حالياً / تم القبض)</li>
-                <li>• استعراض باقي الأقسام والرتب</li>
-              </ul>
-              <button type="button" onclick="openPasswordModal('op')"
-                class="w-full rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2 transition cursor-pointer">
-                إدخال باسورد العمليات
+new_form = '''          <form id="wanted-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-3.5">
+            <input id="wanted-name" type="text" required placeholder="اسم المطلوب (مثال: Enzo Kenzo)"
+              class="lg:col-span-2 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            <select id="wanted-threat"
+              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
+              <option value="خطورة عالية">خطورة عالية</option>
+              <option value="خطورة متوسطة">خطورة متوسطة</option>
+              <option value="خطورة منخفضة">خطورة منخفضة</option>
+            </select>
+            <input id="wanted-location" type="text" placeholder="آخر موقع معروف (اختياري)"
+              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            <div class="lg:col-span-2 flex items-center gap-2">
+              <label for="wanted-photo-file"
+                class="flex-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 text-xs font-bold text-sky-300 text-center cursor-pointer truncate">
+                اختر صورة من جهازك
+              </label>
+              <input id="wanted-photo-file" type="file" accept="image/*" class="hidden" />
+              <button type="button" id="btn-clear-wanted-photo"
+                class="hidden rounded-xl bg-slate-800 hover:bg-slate-700 px-2.5 py-2 text-xs font-bold text-rose-300 border border-slate-700 cursor-pointer">
+                إزالة
               </button>
             </div>
-
-            <div class="rounded-2xl bg-slate-900/75 border border-amber-500/30 p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm sm:text-base font-extrabold text-amber-300">صلاحية الإدارة الكاملة</h4>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
-                  يتطلب باسورد
-                </span>
-              </div>
-              <ul class="space-y-1.5 text-xs text-slate-200">
-                <li>• إضافة وتعديل وحذف العناصر في جدول الأكواد</li>
-                <li>• تغيير حالة الجاهزية واستعادة الجدول الأساسي</li>
-                <li>• حذف البلاغات والتقارير والمطلوبين وإدارة كل الأقسام</li>
-              </ul>
-              <button type="button" onclick="openPasswordModal('full')"
-                class="w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs py-2 transition cursor-pointer">
-                إدخال باسورد الإدارة الكاملة
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const ACCESS_PASSWORDS = {
-      op: 'SWAT2026',
-      full: 'ADMIN999'
-    };
-
-    const FIREBASE_DB_URL = 'https://swat-portal-496b3-default-rtdb.firebaseio.com';
-    const SHARED_DATA_ENDPOINT = `${FIREBASE_DB_URL}/portalData.json`;
-
-    const RANK_ORDER = [
-      'مسؤول عام',
-      'قائد',
-      'نائب قائد',
-      'مساعد قائد',
-      'ضابط',
-      'ضابط صف',
-      'فرد'
-    ];
-
-    const RANK_DESCRIPTIONS = {
-      'مسؤول عام': 'مسؤول السوات بشكل كامل؛ يتابع القرارات الكبرى والإشراف العام على الوحدة.',
-      'قائد': 'قائد السوات بشكل كامل؛ يدير العمليات والمداهمات ويضبط جاهزية الفرق.',
-      'نائب قائد': 'قائد الميدان نيابة عن قائد الشرطة والبديل المباشر عند غيابه.',
-      'مساعد قائد': 'مساند قيادي يباشر المهام ويدير الميدان في حال عدم وجود القيادات.',
-      'ضابط': 'يقود المحاور والملفات التخصصية مثل التحقيقات وإدارة السوات.',
-      'ضابط صف': 'يدير الأفراد وينظم تمركزهم وجاهزيتهم في الميدان ويربطهم بالقيادة.',
-      'فرد': 'ينفذ الأوامر الميدانية بدقة ويلتزم بالموجة والانضباط مع الفريق.'
-    };
-
-    const DEFAULT_CODES = [
-      { id: 'c-1', name: 'فيصل الشراري', code: 'S-0', rank: 'مسؤول عام', note: 'مسؤول السوات بشكل كامل' },
-      { id: 'c-2', name: 'ديفد المطيري', code: 'S-1', rank: 'قائد', note: 'قائد السوات بشكل كامل' },
-      { id: 'c-3', name: 'خالد الشراري', code: 'S-2', rank: 'نائب قائد', note: 'قائد الميدان نيابة عن قائد الشرطه' },
-      { id: 'c-4', name: 'رايد الجلاجل', code: 'S-3', rank: 'مساعد قائد', note: 'مساعد بحال القيادات مو موجودين' },
-      { id: 'c-5', name: 'طارد المطارد', code: 'S-5', rank: 'ضابط', note: 'ادارة السوات' },
-      { id: 'c-6', name: 'مشاري الحربي', code: 'S-4', rank: 'ضابط', note: 'مسؤول التحقيقات' },
-      { id: 'c-7', name: 'يزيد المطارد', code: 'S-10+', rank: 'ضابط صف', note: 'يدير الافراد' },
-      { id: 'c-8', name: 'مصطفى اوغلو', code: 'S-12', rank: 'فرد', note: 'عنصر ميداني' },
-      { id: 'c-9', name: 'ريغار ريد', code: 'S-11', rank: 'فرد', note: 'عنصر ميداني' }
-    ];
-
-    const STORAGE_KEY = 'swat_portal_firebase_session_v1';
-    let pendingTier = null;
-    let isRemoteInitialized = false;
-    let lastRemoteSignature = '';
-
-    function normalizeArray(val, fallback = []) {
-      if (Array.isArray(val)) return val.filter(Boolean);
-      if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
-      return fallback.slice();
-    }
-
-    function loadLocalSession() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          return {
-            accessLevel: 'guest',
-            activeTab: 'codes'
-          };
-        }
-        const parsed = JSON.parse(raw);
-        return {
-          accessLevel: ['guest', 'op', 'full'].includes(parsed.accessLevel) ? parsed.accessLevel : 'guest',
-          activeTab: parsed.activeTab || 'codes'
-        };
-      } catch (e) {
-        return {
-          accessLevel: 'guest',
-          activeTab: 'codes'
-        };
-      }
-    }
-
-    function saveLocalSession() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          accessLevel: appState.accessLevel,
-          activeTab: appState.activeTab
-        }));
-      } catch (e) {}
-    }
-
-    let appState = {
-      ...loadLocalSession(),
-      readiness: 'جاهز',
-      codes: DEFAULT_CODES.slice(),
-      reports: [],
-      fieldReports: [],
-      wantedList: []
-    };
-
-    function setSyncBadge(text, tone = 'info') {
-      const badge = document.getElementById('sync-status-badge');
-      if (!badge) return;
-      badge.textContent = text;
-      if (tone === 'ok') {
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-      } else if (tone === 'warn') {
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
-      } else if (tone === 'err') {
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30';
-      } else {
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/25';
-      }
-    }
-
-    function buildSharedPayload() {
-      return {
-        readiness: appState.readiness || 'جاهز',
-        codes: Array.isArray(appState.codes) ? appState.codes : DEFAULT_CODES.slice(),
-        reports: Array.isArray(appState.reports) ? appState.reports : [],
-        fieldReports: Array.isArray(appState.fieldReports) ? appState.fieldReports : [],
-        wantedList: Array.isArray(appState.wantedList) ? appState.wantedList : [],
-        updatedAt: Date.now()
-      };
-    }
-
-    async function saveSharedState() {
-      const payload = buildSharedPayload();
-      const comparable = JSON.stringify({
-        readiness: payload.readiness,
-        codes: payload.codes,
-        reports: payload.reports,
-        fieldReports: payload.fieldReports,
-        wantedList: payload.wantedList
-      });
-      lastRemoteSignature = comparable;
-      setSyncBadge('جاري الحفظ...', 'warn');
-
-      try {
-        const res = await fetch(SHARED_DATA_ENDPOINT, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        isRemoteInitialized = true;
-        setSyncBadge('متصل ومزامن', 'ok');
-      } catch (e) {
-        setSyncBadge('تعذر الحفظ بالقاعدة', 'err');
-        showToast('تنبيه: تحقق من صلاحيات القاعدة أو الاتصال');
-      }
-    }
-
-    async function syncFromFirebase(showInitialToast = false) {
-      try {
-        const res = await fetch(`${SHARED_DATA_ENDPOINT}?t=${Date.now()}`, {
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-
-        if (!data) {
-          appState.readiness = 'جاهز';
-          appState.codes = DEFAULT_CODES.slice();
-          appState.reports = [];
-          appState.fieldReports = [];
-          appState.wantedList = [];
-          lastRemoteSignature = JSON.stringify({
-            readiness: appState.readiness,
-            codes: appState.codes,
-            reports: appState.reports,
-            fieldReports: appState.fieldReports,
-            wantedList: appState.wantedList
-          });
-          await fetch(SHARED_DATA_ENDPOINT, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(buildSharedPayload())
-          });
-          isRemoteInitialized = true;
-          renderAll();
-          setSyncBadge('متصل ومزامن', 'ok');
-          return;
-        }
-
-        const nextReadiness = data.readiness || 'جاهز';
-        const nextCodes = normalizeArray(data.codes, DEFAULT_CODES);
-        const nextReports = normalizeArray(data.reports, []);
-        const nextFieldReports = normalizeArray(data.fieldReports, []);
-        const nextWantedList = normalizeArray(data.wantedList, []);
-
-        const incomingSig = JSON.stringify({
-          readiness: nextReadiness,
-          codes: nextCodes,
-          reports: nextReports,
-          fieldReports: nextFieldReports,
-          wantedList: nextWantedList
-        });
-
-        if (incomingSig !== lastRemoteSignature) {
-          lastRemoteSignature = incomingSig;
-          appState.readiness = nextReadiness;
-          appState.codes = nextCodes;
-          appState.reports = nextReports;
-          appState.fieldReports = nextFieldReports;
-          appState.wantedList = nextWantedList;
-          renderAll();
-          if (isRemoteInitialized && showInitialToast) {
-            showToast('تم تحديث البيانات من القاعدة');
-          }
-        }
-
-        isRemoteInitialized = true;
-        setSyncBadge('متصل ومزامن', 'ok');
-      } catch (e) {
-        setSyncBadge('غير متصل بالقاعدة', 'err');
-      }
-    }
-
-    function hasFullAccess() {
-      return appState.accessLevel === 'full';
-    }
-
-    function hasOpAccess() {
-      return appState.accessLevel === 'op' || appState.accessLevel === 'full';
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function showToast(message) {
-      const box = document.getElementById('toast-box');
-      if (!box) return;
-      const item = document.createElement('div');
-      item.className = 'rounded-xl bg-slate-900/95 border border-sky-400/40 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xl';
-      item.textContent = message;
-      box.appendChild(item);
-      setTimeout(() => {
-        item.style.opacity = '0';
-        item.style.transition = 'opacity 250ms ease';
-        setTimeout(() => item.remove(), 260);
-      }, 2400);
-    }
-
-    function openPasswordModal(tier) {
-      pendingTier = tier;
-      const modal = document.getElementById('password-modal');
-      const title = document.getElementById('pw-modal-title');
-      const subtitle = document.getElementById('pw-modal-subtitle');
-      const input = document.getElementById('pw-input');
-      const err = document.getElementById('pw-error');
-
-      if (tier === 'full') {
-        title.textContent = 'باسورد الإدارة الكاملة';
-        subtitle.textContent = 'أدخل باسورد الإدارة الكاملة لفتح التعديل والحذف وإدارة الأكواد';
-      } else {
-        title.textContent = 'باسورد العمليات';
-        subtitle.textContent = 'أدخل باسورد العمليات لفتح تسجيل البلاغات وإضافة التقارير والمطلوبين';
-      }
-
-      if (err) err.classList.add('hidden');
-      if (input) {
-        input.value = '';
-        setTimeout(() => input.focus(), 50);
-      }
-      if (modal) modal.classList.remove('hidden');
-    }
-    window.openPasswordModal = openPasswordModal;
-
-    function closePasswordModal() {
-      pendingTier = null;
-      const modal = document.getElementById('password-modal');
-      const err = document.getElementById('pw-error');
-      if (err) err.classList.add('hidden');
-      if (modal) modal.classList.add('hidden');
-    }
-    window.closePasswordModal = closePasswordModal;
-
-    function logoutAccess() {
-      appState.accessLevel = 'guest';
-      saveLocalSession();
-      renderAll();
-      showToast('تم الرجوع إلى وضع العرض فقط');
-    }
-    window.logoutAccess = logoutAccess;
-
-    function renderAccessBadge() {
-      const badge = document.getElementById('access-badge');
-      const logoutBtn = document.getElementById('btn-logout-access');
-      if (!badge) return;
-
-      if (appState.accessLevel === 'full') {
-        badge.textContent = 'صلاحية الإدارة الكاملة';
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30';
-        if (logoutBtn) logoutBtn.classList.remove('hidden');
-      } else if (appState.accessLevel === 'op') {
-        badge.textContent = 'صلاحية العمليات';
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30';
-        if (logoutBtn) logoutBtn.classList.remove('hidden');
-      } else {
-        badge.textContent = 'زائر (عرض فقط)';
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700';
-        if (logoutBtn) logoutBtn.classList.add('hidden');
-      }
-    }
-
-    function enterSwatPortal() {
-      const startScreen = document.getElementById('start-screen');
-      if (startScreen) {
-        startScreen.style.display = 'none';
-      }
-      renderAll();
-      syncFromFirebase(false);
-    }
-    window.enterSwatPortal = enterSwatPortal;
-
-    function setReadiness(status) {
-      if (!hasFullAccess()) {
-        showToast('تغيير الجاهزية يتطلب باسورد الإدارة الكاملة');
-        openPasswordModal('full');
-        return;
-      }
-      appState.readiness = status;
-      renderReadiness();
-      saveSharedState();
-      showToast('تم تحديث الحالة إلى: ' + status);
-    }
-
-    function renderReadiness() {
-      const pill = document.getElementById('readiness-pill');
-      if (pill) {
-        pill.textContent = appState.readiness;
-        if (appState.readiness === 'جاهز') {
-          pill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        } else if (appState.readiness === 'استنفار') {
-          pill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
-        } else {
-          pill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30';
-        }
-      }
-
-      document.querySelectorAll('.readiness-btn').forEach((btn) => {
-        const active = btn.getAttribute('data-readiness') === appState.readiness;
-        btn.className = active
-          ? 'readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
-          : 'readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
-      });
-    }
-
-    function setActiveTab(tabName) {
-      appState.activeTab = tabName;
-      saveLocalSession();
-
-      document.querySelectorAll('.tab-panel').forEach((panel) => {
-        panel.classList.toggle('hidden', panel.id !== 'tab-' + tabName);
-      });
-
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        const isSelected = btn.getAttribute('data-tab') === tabName;
-        btn.className = isSelected
-          ? 'tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-sky-400 text-sky-300 transition whitespace-nowrap cursor-pointer'
-          : 'tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition whitespace-nowrap cursor-pointer';
-      });
-    }
-
-    function getSortedCodes() {
-      const searchEl = document.getElementById('code-search');
-      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-
-      return appState.codes
-        .filter((item) => {
-          if (!q) return true;
-          return (
-            String(item.name || '').toLowerCase().includes(q) ||
-            String(item.code || '').toLowerCase().includes(q) ||
-            String(item.rank || '').toLowerCase().includes(q) ||
-            String(item.note || '').toLowerCase().includes(q)
-          );
-        })
-        .sort((a, b) => {
-          const idxA = RANK_ORDER.indexOf(a.rank);
-          const idxB = RANK_ORDER.indexOf(b.rank);
-          const rankDiff = (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
-          if (rankDiff !== 0) return rankDiff;
-          return String(a.code || '').localeCompare(String(b.code || ''), 'en');
-        });
-    }
-
-    function renderCodesTable() {
-      const tbody = document.getElementById('codes-tbody');
-      const countEl = document.getElementById('count-codes');
-      if (countEl) countEl.textContent = String(appState.codes.length);
-      if (!tbody) return;
-
-      const list = getSortedCodes();
-      if (!list.length) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" class="py-6 px-4 text-center text-slate-400 text-xs sm:text-sm">
-              لا توجد نتائج مطابقة للبحث
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = list.map((item) => `
-        <tr class="hover:bg-slate-900/50 transition">
-          <td class="py-3 px-4 font-bold text-white">${escapeHtml(item.name)}</td>
-          <td class="py-3 px-4 font-mono text-sky-300 font-bold">${escapeHtml(item.code)}</td>
-          <td class="py-3 px-4">
-            <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">
-              ${escapeHtml(item.rank)}
-            </span>
-          </td>
-          <td class="py-3 px-4 text-slate-300">${escapeHtml(item.note || '-')}</td>
-          <td class="py-3 px-4">
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="editCodeRow('${item.id}')"
-                class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 text-xs font-bold cursor-pointer">
-                تعديل
-              </button>
-              <button type="button" onclick="deleteCodeRow('${item.id}')"
-                class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
-                حذف
-              </button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    window.editCodeRow = function (id) {
-      if (!hasFullAccess()) {
-        showToast('التعديل يتطلب باسورد الإدارة الكاملة');
-        openPasswordModal('full');
-        return;
-      }
-      const found = appState.codes.find((c) => c.id === id);
-      if (!found) return;
-
-      document.getElementById('code-edit-id').value = found.id;
-      document.getElementById('code-name').value = found.name;
-      document.getElementById('code-tag').value = found.code;
-      document.getElementById('code-rank').value = found.rank;
-      document.getElementById('code-note').value = found.note || '';
-      document.getElementById('code-submit-btn').textContent = 'حفظ التعديل';
-      document.getElementById('code-cancel-btn').classList.remove('hidden');
-      setActiveTab('codes');
-    };
-
-    window.deleteCodeRow = function (id) {
-      if (!hasFullAccess()) {
-        showToast('الحذف يتطلب باسورد الإدارة الكاملة');
-        openPasswordModal('full');
-        return;
-      }
-      appState.codes = appState.codes.filter((c) => c.id !== id);
-      renderCodesTable();
-      renderRoster();
-      saveSharedState();
-      showToast('تم حذف العنصر من الجدول');
-    };
-
-    function resetCodeForm() {
-      document.getElementById('code-edit-id').value = '';
-      document.getElementById('code-name').value = '';
-      document.getElementById('code-tag').value = '';
-      document.getElementById('code-rank').value = 'مسؤول عام';
-      document.getElementById('code-note').value = '';
-      document.getElementById('code-submit-btn').textContent = 'إضافة للجدول';
-      document.getElementById('code-cancel-btn').classList.add('hidden');
-    }
-
-    function renderRoster() {
-      const container = document.getElementById('roster-list');
-      const countEl = document.getElementById('count-roster');
-      if (countEl) countEl.textContent = String(RANK_ORDER.length);
-      if (!container) return;
-
-      container.innerHTML = RANK_ORDER.map((rankName, index) => {
-        const members = appState.codes.filter((c) => c.rank === rankName);
-        const badges = members.length
-          ? members.map((m) => `
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/25">
-                ${escapeHtml(m.name)} (${escapeHtml(m.code)})
-              </span>
-            `).join('')
-          : '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">شاغر</span>';
-
-        return `
-          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm sm:text-base font-extrabold text-white">${index + 1}. ${escapeHtml(rankName)}</h4>
-              <div class="flex flex-wrap items-center gap-1.5">${badges}</div>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(RANK_DESCRIPTIONS[rankName] || '')}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderReports() {
-      const container = document.getElementById('reports-list');
-      const countEl = document.getElementById('count-reports');
-      if (countEl) countEl.textContent = String(appState.reports.length);
-      if (!container) return;
-
-      if (!appState.reports.length) {
-        container.innerHTML = '<div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 text-xs text-slate-400">لا توجد بلاغات مسجلة حالياً</div>';
-        return;
-      }
-
-      container.innerHTML = appState.reports.map((rep) => `
-        <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-extrabold text-white">${escapeHtml(rep.title)}</div>
-            <div class="text-xs text-slate-400 mt-0.5">المسؤول: ${escapeHtml(rep.officer)} • الحالة: ${escapeHtml(rep.status)}</div>
-          </div>
-          <button type="button" onclick="deleteReportItem('${rep.id}')"
-            class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
-            حذف
-          </button>
-        </div>
-      `).join('');
-    }
-
-    window.deleteReportItem = function (id) {
-      if (!hasFullAccess()) {
-        showToast('حذف البلاغ يتطلب باسورد الإدارة الكاملة');
-        openPasswordModal('full');
-        return;
-      }
-      appState.reports = appState.reports.filter((r) => r.id !== id);
-      renderReports();
-      saveSharedState();
-      showToast('تم حذف البلاغ للجميع');
-    };
-
-    function renderFieldReports() {
-      const container = document.getElementById('field-reports-list');
-      const countEl = document.getElementById('count-field-reports');
-      if (countEl) countEl.textContent = String(appState.fieldReports.length);
-      if (!container) return;
-
-      if (!appState.fieldReports.length) {
-        container.innerHTML = '<div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 text-xs text-slate-400">لا توجد تقارير مسجلة حالياً</div>';
-        return;
-      }
-
-      container.innerHTML = appState.fieldReports.map((item) => `
-        <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-sm font-extrabold text-white">${escapeHtml(item.title)}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/25">
-                ${escapeHtml(item.type)}
-              </span>
-            </div>
-            <button type="button" onclick="deleteFieldReportItem('${item.id}')"
-              class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
-              حذف التقرير
+            <input id="wanted-photo-url" type="text" placeholder="أو ضع رابط صورة مباشر (اختياري)"
+              class="sm:col-span-2 lg:col-span-4 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            <button type="submit"
+              class="sm:col-span-2 lg:col-span-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs sm:text-sm py-2 px-4 transition cursor-pointer">
+              إضافة للقائمة
             </button>
-          </div>
-          <div class="text-xs text-slate-400">معد التقرير: <span class="text-sky-300 font-bold">${escapeHtml(item.author)}</span> • التاريخ: ${escapeHtml(item.date)}</div>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(item.summary)}</p>
-        </div>
-      `).join('');
-    }
+            <input id="wanted-charge" type="text" required placeholder="التهمة أو سبب المطلوبية"
+              class="sm:col-span-2 lg:col-span-6 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            <div id="wanted-photo-preview-wrap" class="hidden sm:col-span-2 lg:col-span-6 flex items-center gap-3 pt-1">
+              <img id="wanted-photo-preview" src="" alt="معاينة الصورة" class="w-16 h-16 rounded-xl object-cover border border-slate-700" />
+              <span id="wanted-photo-status" class="text-xs text-slate-300">جاهزة للإرفاق</span>
+            </div>
+          </form>'''
 
-    window.deleteFieldReportItem = function (id) {
-      if (!hasFullAccess()) {
-        showToast('حذف التقرير يتطلب باسورد الإدارة الكاملة');
-        openPasswordModal('full');
-        return;
-      }
-      appState.fieldReports = appState.fieldReports.filter((r) => r.id !== id);
-      renderFieldReports();
-      saveSharedState();
-      showToast('تم حذف التقرير للجميع');
-    };
+assert old_form in src, "old_form not found"
+src = src.replace(old_form, new_form, 1)
 
-    function getFilteredWantedList() {
-      const searchEl = document.getElementById('wanted-search');
-      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-      return appState.wantedList.filter((item) => {
-        if (!q) return true;
-        return (
-          String(item.name || '').toLowerCase().includes(q) ||
-          String(item.charge || '').toLowerCase().includes(q) ||
-          String(item.location || '').toLowerCase().includes(q) ||
-          String(item.threat || '').toLowerCase().includes(q) ||
-          String(item.status || '').toLowerCase().includes(q)
-        );
-      });
-    }
-
-    function renderWantedList() {
-      const container = document.getElementById('wanted-list');
-      const countEl = document.getElementById('count-wanted');
-      if (countEl) countEl.textContent = String(appState.wantedList.length);
-      if (!container) return;
-
-      const list = getFilteredWantedList();
-      if (!list.length) {
-        container.innerHTML = '<div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 text-xs text-slate-400">لا يوجد مطلوبون مسجلون حالياً</div>';
-        return;
-      }
-
-      container.innerHTML = list.map((item) => {
+old_render_wanted = '''      container.innerHTML = list.map((item) => {
         const isCaptured = item.status === 'تم القبض';
         const statusBadge = isCaptured
           ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">تم القبض</span>'
@@ -1056,225 +92,135 @@ html_code = '''<!DOCTYPE html>
             <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">التهمة: ${escapeHtml(item.charge)}</p>
           </div>
         `;
-      }).join('');
+      }).join('');'''
+
+new_render_wanted = '''      container.innerHTML = list.map((item) => {
+        const isCaptured = item.status === 'تم القبض';
+        const statusBadge = isCaptured
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">تم القبض</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-400/30">مطلوب حالياً</span>';
+
+        const threatBadge = item.threat === 'خطورة عالية'
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">خطورة عالية</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">' + escapeHtml(item.threat || 'خطورة متوسطة') + '</span>';
+
+        const safePhoto = sanitizeImageSrc(item.photo || '');
+        const photoBlock = safePhoto
+          ? `
+            <a href="${escapeHtml(safePhoto)}" target="_blank" rel="noopener noreferrer" class="shrink-0 block">
+              <img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(item.name)}"
+                class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-slate-700 bg-slate-950" />
+            </a>
+          `
+          : `
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-[11px] font-bold text-slate-500 shrink-0">
+              بدون صورة
+            </div>
+          `;
+
+        return `
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 flex items-start gap-3.5">
+            ${photoBlock}
+            <div class="flex-1 min-w-0 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-extrabold text-white">${escapeHtml(item.name)}</span>
+                  ${statusBadge}
+                  ${threatBadge}
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="toggleWantedStatus('${item.id}')"
+                    class="px-3 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 text-xs font-bold cursor-pointer">
+                    ${isCaptured ? 'تعيين مطلوب حالياً' : 'تأكيد القبض'}
+                  </button>
+                  <button type="button" onclick="deleteWantedItem('${item.id}')"
+                    class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
+                    حذف
+                  </button>
+                </div>
+              </div>
+              <div class="text-xs text-slate-400">آخر موقع: <span class="text-slate-200 font-bold">${escapeHtml(item.location || 'غير محدد')}</span> • التاريخ: ${escapeHtml(item.date || '-')}</div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">التهمة: ${escapeHtml(item.charge)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');'''
+
+assert old_render_wanted in src, "old_render_wanted not found"
+src = src.replace(old_render_wanted, new_render_wanted, 1)
+
+helper_code = '''    let uploadedWantedPhotoData = '';
+
+    function sanitizeImageSrc(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      if (/^https?:\\/\\//i.test(val)) return val;
+      if (/^data:image\\/(png|jpe?g|webp|gif);base64,/i.test(val)) return val;
+      return '';
     }
 
-    window.toggleWantedStatus = function (id) {
-      if (!hasOpAccess()) {
-        showToast('تحديث حالة المطلوب يتطلب باسورد العمليات أو الإدارة الكاملة');
-        openPasswordModal('op');
-        return;
-      }
-      appState.wantedList = appState.wantedList.map((item) => {
-        if (item.id !== id) return item;
-        const nextStatus = item.status === 'تم القبض' ? 'مطلوب حالياً' : 'تم القبض';
-        return { ...item, status: nextStatus };
-      });
-      renderWantedList();
-      saveSharedState();
-      showToast('تم تحديث حالة المطلوب للجميع');
-    };
+    function updateWantedPhotoPreview() {
+      const wrap = document.getElementById('wanted-photo-preview-wrap');
+      const img = document.getElementById('wanted-photo-preview');
+      const status = document.getElementById('wanted-photo-status');
+      const clearBtn = document.getElementById('btn-clear-wanted-photo');
+      const urlInput = document.getElementById('wanted-photo-url');
+      const srcVal = uploadedWantedPhotoData || sanitizeImageSrc(urlInput ? urlInput.value : '');
 
-    window.deleteWantedItem = function (id) {
-      if (!hasFullAccess()) {
-        showToast('حذف المطلوب يتطلب باسورد الإدارة الكاملة');
-        openPasswordModal('full');
-        return;
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !uploadedWantedPhotoData && !(urlInput && urlInput.value.trim()));
       }
-      appState.wantedList = appState.wantedList.filter((item) => item.id !== id);
-      renderWantedList();
-      saveSharedState();
-      showToast('تم حذف المطلوب من القائمة للجميع');
-    };
 
-    function renderAll() {
-      renderAccessBadge();
-      renderReadiness();
-      renderCodesTable();
-      renderRoster();
-      renderReports();
-      renderFieldReports();
-      renderWantedList();
-      setActiveTab(appState.activeTab || 'codes');
+      if (!wrap || !img || !status) return;
+      if (srcVal) {
+        img.src = srcVal;
+        status.textContent = uploadedWantedPhotoData ? 'صورة مرفقة من الجهاز (تُحفظ وتظهر للجميع)' : 'رابط صورة جاهز للعرض';
+        wrap.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+      }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const startBtn = document.getElementById('btn-start-portal');
-      if (startBtn) {
-        startBtn.addEventListener('click', enterSwatPortal);
-      }
-
-      const pwForm = document.getElementById('password-form');
-      if (pwForm) {
-        pwForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('pw-input');
-          const err = document.getElementById('pw-error');
-          const val = (input ? input.value : '').trim();
-
-          if (!pendingTier) return;
-
-          if (pendingTier === 'full' && val === ACCESS_PASSWORDS.full) {
-            appState.accessLevel = 'full';
-            saveLocalSession();
-            closePasswordModal();
-            renderAll();
-            showToast('تم تفعيل صلاحية الإدارة الكاملة');
-          } else if (pendingTier === 'op' && (val === ACCESS_PASSWORDS.op || val === ACCESS_PASSWORDS.full)) {
-            appState.accessLevel = val === ACCESS_PASSWORDS.full ? 'full' : 'op';
-            saveLocalSession();
-            closePasswordModal();
-            renderAll();
-            showToast('تم تفعيل صلاحية العمليات');
-          } else if (err) {
-            err.classList.remove('hidden');
-          }
-        });
-      }
-
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const tab = btn.getAttribute('data-tab');
-          if (tab) setActiveTab(tab);
-        });
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 480;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
+    }
 
-      document.querySelectorAll('.readiness-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const status = btn.getAttribute('data-readiness');
-          if (status) setReadiness(status);
-        });
-      });
+    function escapeHtml(str) {'''
 
-      const codeSearch = document.getElementById('code-search');
-      if (codeSearch) {
-        codeSearch.addEventListener('input', renderCodesTable);
-      }
+assert "    function escapeHtml(str) {" in src
+src = src.replace("    function escapeHtml(str) {", helper_code, 1)
 
-      const wantedSearch = document.getElementById('wanted-search');
-      if (wantedSearch) {
-        wantedSearch.addEventListener('input', renderWantedList);
-      }
-
-      const resetBtn = document.getElementById('btn-reset-defaults');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          if (!hasFullAccess()) {
-            showToast('استعادة الجدول تتطلب باسورد الإدارة الكاملة');
-            openPasswordModal('full');
-            return;
-          }
-          appState.codes = DEFAULT_CODES.slice();
-          resetCodeForm();
-          renderCodesTable();
-          renderRoster();
-          saveSharedState();
-          showToast('تمت استعادة الجدول الأساسي للجميع');
-        });
-      }
-
-      const codeForm = document.getElementById('code-form');
-      if (codeForm) {
-        codeForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (!hasFullAccess()) {
-            showToast('إضافة أو تعديل الأكواد يتطلب باسورد الإدارة الكاملة');
-            openPasswordModal('full');
-            return;
-          }
-          const editId = document.getElementById('code-edit-id').value.trim();
-          const name = document.getElementById('code-name').value.trim();
-          const code = document.getElementById('code-tag').value.trim();
-          const rank = document.getElementById('code-rank').value;
-          const note = document.getElementById('code-note').value.trim();
-
-          if (!name || !code) return;
-
-          if (editId) {
-            appState.codes = appState.codes.map((row) =>
-              row.id === editId ? { ...row, name, code, rank, note } : row
-            );
-            showToast('تم تحديث البيانات للجميع');
-          } else {
-            appState.codes.push({
-              id: 'c-' + Date.now(),
-              name,
-              code,
-              rank,
-              note
-            });
-            showToast('تمت الإضافة للجميع');
-          }
-
-          resetCodeForm();
-          renderCodesTable();
-          renderRoster();
-          saveSharedState();
-        });
-      }
-
-      const cancelBtn = document.getElementById('code-cancel-btn');
-      if (cancelBtn) {
-        cancelBtn.addEventListener('click', resetCodeForm);
-      }
-
-      const reportForm = document.getElementById('report-form');
-      if (reportForm) {
-        reportForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (!hasOpAccess()) {
-            showToast('تسجيل البلاغ يتطلب باسورد العمليات أو الإدارة الكاملة');
-            openPasswordModal('op');
-            return;
-          }
-          const title = document.getElementById('report-title').value.trim();
-          const officer = document.getElementById('report-officer').value.trim();
-          if (!title || !officer) return;
-
-          appState.reports.unshift({
-            id: 'r-' + Date.now(),
-            title,
-            officer,
-            status: 'مسجل'
-          });
-          reportForm.reset();
-          renderReports();
-          saveSharedState();
-          showToast('تم تسجيل البلاغ ونشره للجميع');
-        });
-      }
-
-      const fieldReportForm = document.getElementById('field-report-form');
-      if (fieldReportForm) {
-        fieldReportForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (!hasOpAccess()) {
-            showToast('إضافة التقرير تتطلب باسورد العمليات أو الإدارة الكاملة');
-            openPasswordModal('op');
-            return;
-          }
-          const title = document.getElementById('field-report-title').value.trim();
-          const author = document.getElementById('field-report-author').value.trim();
-          const type = document.getElementById('field-report-type').value;
-          const summary = document.getElementById('field-report-summary').value.trim();
-          if (!title || !author || !summary) return;
-
-          appState.fieldReports.unshift({
-            id: 'fr-' + Date.now(),
-            title,
-            author,
-            type,
-            summary,
-            date: new Date().toLocaleDateString('ar-SA')
-          });
-          fieldReportForm.reset();
-          renderFieldReports();
-          saveSharedState();
-          showToast('تمت إضافة التقرير ونشره للجميع');
-        });
-      }
-
-      const wantedForm = document.getElementById('wanted-form');
+old_wanted_submit = '''      const wantedForm = document.getElementById('wanted-form');
       if (wantedForm) {
         wantedForm.addEventListener('submit', (e) => {
           e.preventDefault();
@@ -1303,19 +249,85 @@ html_code = '''<!DOCTYPE html>
           saveSharedState();
           showToast('تمت إضافة المطلوب إلى القائمة للجميع');
         });
+      }'''
+
+new_wanted_submit = '''      const wantedPhotoFile = document.getElementById('wanted-photo-file');
+      if (wantedPhotoFile) {
+        wantedPhotoFile.addEventListener('change', async () => {
+          const file = wantedPhotoFile.files && wantedPhotoFile.files[0];
+          if (!file) return;
+          try {
+            uploadedWantedPhotoData = await compressImageToDataUrl(file);
+            updateWantedPhotoPreview();
+            showToast('تم تجهيز الصورة');
+          } catch (err) {
+            uploadedWantedPhotoData = '';
+            updateWantedPhotoPreview();
+            showToast('تعذر قراءة الصورة، جرّب صورة أخرى أو رابطاً');
+          }
+        });
       }
 
-      renderAll();
-      syncFromFirebase(false);
-      setInterval(() => {
-        syncFromFirebase(true);
-      }, 6000);
-    });
-  </script>
-</body>
-</html>'''
+      const wantedPhotoUrl = document.getElementById('wanted-photo-url');
+      if (wantedPhotoUrl) {
+        wantedPhotoUrl.addEventListener('input', () => {
+          if (wantedPhotoUrl.value.trim()) {
+            uploadedWantedPhotoData = '';
+          }
+          updateWantedPhotoPreview();
+        });
+      }
 
-with open('index-v6.html', 'w', encoding='utf-8') as f:
-    f.write(html_code)
+      const clearWantedPhotoBtn = document.getElementById('btn-clear-wanted-photo');
+      if (clearWantedPhotoBtn) {
+        clearWantedPhotoBtn.addEventListener('click', () => {
+          uploadedWantedPhotoData = '';
+          if (wantedPhotoFile) wantedPhotoFile.value = '';
+          if (wantedPhotoUrl) wantedPhotoUrl.value = '';
+          updateWantedPhotoPreview();
+        });
+      }
 
-print("Generated:", os.path.abspath('index-v6.html'))
+      const wantedForm = document.getElementById('wanted-form');
+      if (wantedForm) {
+        wantedForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!hasOpAccess()) {
+            showToast('إضافة مطلوب يتطلب باسورد العمليات أو الإدارة الكاملة');
+            openPasswordModal('op');
+            return;
+          }
+          const name = document.getElementById('wanted-name').value.trim();
+          const threat = document.getElementById('wanted-threat').value;
+          const location = document.getElementById('wanted-location').value.trim();
+          const urlVal = wantedPhotoUrl ? wantedPhotoUrl.value.trim() : '';
+          const photo = uploadedWantedPhotoData || sanitizeImageSrc(urlVal);
+          const charge = document.getElementById('wanted-charge').value.trim();
+          if (!name || !charge) return;
+
+          appState.wantedList.unshift({
+            id: 'w-' + Date.now(),
+            name,
+            threat,
+            location: location || 'غير محدد',
+            photo,
+            charge,
+            status: 'مطلوب حالياً',
+            date: new Date().toLocaleDateString('ar-SA')
+          });
+          wantedForm.reset();
+          uploadedWantedPhotoData = '';
+          updateWantedPhotoPreview();
+          renderWantedList();
+          saveSharedState();
+          showToast('تمت إضافة المطلوب إلى القائمة للجميع');
+        });
+      }'''
+
+assert old_wanted_submit in src, "old_wanted_submit not found"
+src = src.replace(old_wanted_submit, new_wanted_submit, 1)
+
+with open('/home/bard/index-v7.html', 'w', encoding='utf-8') as f:
+    f.write(src)
+
+print("Saved /home/bard/index-v7.html successfully")
