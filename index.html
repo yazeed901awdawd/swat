@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+import os
+
+html_code = '''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +9,7 @@
 
   <meta property="og:site_name" content="وحدة السوات" />
   <meta property="og:title" content="وحدة السوات" />
-  <meta property="og:description" content="متابعة الميدان، المناصب، جدول الأكواد، البلاغات، والتقارير" />
+  <meta property="og:description" content="متابعة الميدان، المناصب، جدول الأكواد، البلاغات، التقارير، وقائمة المطلوبين" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#0ea5e9" />
@@ -175,6 +177,9 @@
         <button type="button" data-tab="field-reports" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
           التقارير (<span id="count-field-reports">0</span>)
         </button>
+        <button type="button" data-tab="wanted" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
+          قائمة المطلوبين (<span id="count-wanted">0</span>)
+        </button>
         <button type="button" data-tab="permissions" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer">
           الصلاحيات
         </button>
@@ -312,7 +317,42 @@
         </div>
       </section>
 
-      <!-- TAB 5: PERMISSIONS -->
+      <!-- TAB 5: WANTED LIST -->
+      <section id="tab-wanted" class="tab-panel hidden space-y-5">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">قائمة المطلوبين</h3>
+              <p class="text-xs text-slate-400">إضافة المطلوبين وتغيير حالتهم متاح بباسورد العمليات أو الإدارة الكاملة — والحذف يتطلب باسورد الإدارة الكاملة</p>
+            </div>
+            <input id="wanted-search" type="text" placeholder="ابحث بالاسم أو التهمة أو الموقع..."
+              class="w-full sm:w-64 rounded-xl bg-slate-900 border border-slate-700/80 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          </div>
+
+          <form id="wanted-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-3.5">
+            <input id="wanted-name" type="text" required placeholder="اسم المطلوب (مثال: Enzo Kenzo)"
+              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            <select id="wanted-threat"
+              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
+              <option value="خطورة عالية">خطورة عالية</option>
+              <option value="خطورة متوسطة">خطورة متوسطة</option>
+              <option value="خطورة منخفضة">خطورة منخفضة</option>
+            </select>
+            <input id="wanted-location" type="text" placeholder="آخر موقع معروف (اختياري)"
+              class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            <button type="submit"
+              class="rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs sm:text-sm py-2 px-4 transition cursor-pointer">
+              إضافة للقائمة
+            </button>
+            <input id="wanted-charge" type="text" required placeholder="التهمة أو سبب المطلوبية"
+              class="sm:col-span-2 lg:col-span-4 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          </form>
+
+          <div id="wanted-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: PERMISSIONS -->
       <section id="tab-permissions" class="tab-panel hidden space-y-5">
         <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
           <div>
@@ -330,7 +370,7 @@
               </div>
               <ul class="space-y-1.5 text-xs text-slate-300">
                 <li>• استعراض جدول الأكواد والمناصب والقيادة</li>
-                <li>• قراءة البلاغات والتقارير المسجلة</li>
+                <li>• قراءة البلاغات والتقارير وقائمة المطلوبين</li>
                 <li>• لا يمكن الإضافة أو التعديل أو الحذف بدون باسورد</li>
               </ul>
             </div>
@@ -343,8 +383,8 @@
                 </span>
               </div>
               <ul class="space-y-1.5 text-xs text-slate-200">
-                <li>• تسجيل البلاغات في تبويب البلاغات والعمليات</li>
-                <li>• إضافة التقارير في تبويب التقارير</li>
+                <li>• تسجيل البلاغات وإضافة التقارير والمطلوبين</li>
+                <li>• تحديث حالة المطلوبين (مطلوب حالياً / تم القبض)</li>
                 <li>• استعراض باقي الأقسام والرتب</li>
               </ul>
               <button type="button" onclick="openPasswordModal('op')"
@@ -363,7 +403,7 @@
               <ul class="space-y-1.5 text-xs text-slate-200">
                 <li>• إضافة وتعديل وحذف العناصر في جدول الأكواد</li>
                 <li>• تغيير حالة الجاهزية واستعادة الجدول الأساسي</li>
-                <li>• حذف البلاغات والتقارير وإدارة كل الأقسام</li>
+                <li>• حذف البلاغات والتقارير والمطلوبين وإدارة كل الأقسام</li>
               </ul>
               <button type="button" onclick="openPasswordModal('full')"
                 class="w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs py-2 transition cursor-pointer">
@@ -464,7 +504,8 @@
       readiness: 'جاهز',
       codes: DEFAULT_CODES.slice(),
       reports: [],
-      fieldReports: []
+      fieldReports: [],
+      wantedList: []
     };
 
     function setSyncBadge(text, tone = 'info') {
@@ -488,6 +529,7 @@
         codes: Array.isArray(appState.codes) ? appState.codes : DEFAULT_CODES.slice(),
         reports: Array.isArray(appState.reports) ? appState.reports : [],
         fieldReports: Array.isArray(appState.fieldReports) ? appState.fieldReports : [],
+        wantedList: Array.isArray(appState.wantedList) ? appState.wantedList : [],
         updatedAt: Date.now()
       };
     }
@@ -498,7 +540,8 @@
         readiness: payload.readiness,
         codes: payload.codes,
         reports: payload.reports,
-        fieldReports: payload.fieldReports
+        fieldReports: payload.fieldReports,
+        wantedList: payload.wantedList
       });
       lastRemoteSignature = comparable;
       setSyncBadge('جاري الحفظ...', 'warn');
@@ -531,11 +574,13 @@
           appState.codes = DEFAULT_CODES.slice();
           appState.reports = [];
           appState.fieldReports = [];
+          appState.wantedList = [];
           lastRemoteSignature = JSON.stringify({
             readiness: appState.readiness,
             codes: appState.codes,
             reports: appState.reports,
-            fieldReports: appState.fieldReports
+            fieldReports: appState.fieldReports,
+            wantedList: appState.wantedList
           });
           await fetch(SHARED_DATA_ENDPOINT, {
             method: 'PUT',
@@ -552,12 +597,14 @@
         const nextCodes = normalizeArray(data.codes, DEFAULT_CODES);
         const nextReports = normalizeArray(data.reports, []);
         const nextFieldReports = normalizeArray(data.fieldReports, []);
+        const nextWantedList = normalizeArray(data.wantedList, []);
 
         const incomingSig = JSON.stringify({
           readiness: nextReadiness,
           codes: nextCodes,
           reports: nextReports,
-          fieldReports: nextFieldReports
+          fieldReports: nextFieldReports,
+          wantedList: nextWantedList
         });
 
         if (incomingSig !== lastRemoteSignature) {
@@ -566,6 +613,7 @@
           appState.codes = nextCodes;
           appState.reports = nextReports;
           appState.fieldReports = nextFieldReports;
+          appState.wantedList = nextWantedList;
           renderAll();
           if (isRemoteInitialized && showInitialToast) {
             showToast('تم تحديث البيانات من القاعدة');
@@ -623,7 +671,7 @@
         subtitle.textContent = 'أدخل باسورد الإدارة الكاملة لفتح التعديل والحذف وإدارة الأكواد';
       } else {
         title.textContent = 'باسورد العمليات';
-        subtitle.textContent = 'أدخل باسورد العمليات لفتح تسجيل البلاغات وإضافة التقارير';
+        subtitle.textContent = 'أدخل باسورد العمليات لفتح تسجيل البلاغات وإضافة التقارير والمطلوبين';
       }
 
       if (err) err.classList.add('hidden');
@@ -948,6 +996,97 @@
       showToast('تم حذف التقرير للجميع');
     };
 
+    function getFilteredWantedList() {
+      const searchEl = document.getElementById('wanted-search');
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      return appState.wantedList.filter((item) => {
+        if (!q) return true;
+        return (
+          String(item.name || '').toLowerCase().includes(q) ||
+          String(item.charge || '').toLowerCase().includes(q) ||
+          String(item.location || '').toLowerCase().includes(q) ||
+          String(item.threat || '').toLowerCase().includes(q) ||
+          String(item.status || '').toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderWantedList() {
+      const container = document.getElementById('wanted-list');
+      const countEl = document.getElementById('count-wanted');
+      if (countEl) countEl.textContent = String(appState.wantedList.length);
+      if (!container) return;
+
+      const list = getFilteredWantedList();
+      if (!list.length) {
+        container.innerHTML = '<div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 text-xs text-slate-400">لا يوجد مطلوبون مسجلون حالياً</div>';
+        return;
+      }
+
+      container.innerHTML = list.map((item) => {
+        const isCaptured = item.status === 'تم القبض';
+        const statusBadge = isCaptured
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">تم القبض</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-400/30">مطلوب حالياً</span>';
+
+        const threatBadge = item.threat === 'خطورة عالية'
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">خطورة عالية</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">' + escapeHtml(item.threat || 'خطورة متوسطة') + '</span>';
+
+        return `
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-extrabold text-white">${escapeHtml(item.name)}</span>
+                ${statusBadge}
+                ${threatBadge}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="toggleWantedStatus('${item.id}')"
+                  class="px-3 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 text-xs font-bold cursor-pointer">
+                  ${isCaptured ? 'تعيين مطلوب حالياً' : 'تأكيد القبض'}
+                </button>
+                <button type="button" onclick="deleteWantedItem('${item.id}')"
+                  class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">
+                  حذف
+                </button>
+              </div>
+            </div>
+            <div class="text-xs text-slate-400">آخر موقع: <span class="text-slate-200 font-bold">${escapeHtml(item.location || 'غير محدد')}</span> • التاريخ: ${escapeHtml(item.date || '-')}</div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">التهمة: ${escapeHtml(item.charge)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleWantedStatus = function (id) {
+      if (!hasOpAccess()) {
+        showToast('تحديث حالة المطلوب يتطلب باسورد العمليات أو الإدارة الكاملة');
+        openPasswordModal('op');
+        return;
+      }
+      appState.wantedList = appState.wantedList.map((item) => {
+        if (item.id !== id) return item;
+        const nextStatus = item.status === 'تم القبض' ? 'مطلوب حالياً' : 'تم القبض';
+        return { ...item, status: nextStatus };
+      });
+      renderWantedList();
+      saveSharedState();
+      showToast('تم تحديث حالة المطلوب للجميع');
+    };
+
+    window.deleteWantedItem = function (id) {
+      if (!hasFullAccess()) {
+        showToast('حذف المطلوب يتطلب باسورد الإدارة الكاملة');
+        openPasswordModal('full');
+        return;
+      }
+      appState.wantedList = appState.wantedList.filter((item) => item.id !== id);
+      renderWantedList();
+      saveSharedState();
+      showToast('تم حذف المطلوب من القائمة للجميع');
+    };
+
     function renderAll() {
       renderAccessBadge();
       renderReadiness();
@@ -955,6 +1094,7 @@
       renderRoster();
       renderReports();
       renderFieldReports();
+      renderWantedList();
       setActiveTab(appState.activeTab || 'codes');
     }
 
@@ -1009,6 +1149,11 @@
       const codeSearch = document.getElementById('code-search');
       if (codeSearch) {
         codeSearch.addEventListener('input', renderCodesTable);
+      }
+
+      const wantedSearch = document.getElementById('wanted-search');
+      if (wantedSearch) {
+        wantedSearch.addEventListener('input', renderWantedList);
       }
 
       const resetBtn = document.getElementById('btn-reset-defaults');
@@ -1129,6 +1274,37 @@
         });
       }
 
+      const wantedForm = document.getElementById('wanted-form');
+      if (wantedForm) {
+        wantedForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!hasOpAccess()) {
+            showToast('إضافة مطلوب يتطلب باسورد العمليات أو الإدارة الكاملة');
+            openPasswordModal('op');
+            return;
+          }
+          const name = document.getElementById('wanted-name').value.trim();
+          const threat = document.getElementById('wanted-threat').value;
+          const location = document.getElementById('wanted-location').value.trim();
+          const charge = document.getElementById('wanted-charge').value.trim();
+          if (!name || !charge) return;
+
+          appState.wantedList.unshift({
+            id: 'w-' + Date.now(),
+            name,
+            threat,
+            location: location || 'غير محدد',
+            charge,
+            status: 'مطلوب حالياً',
+            date: new Date().toLocaleDateString('ar-SA')
+          });
+          wantedForm.reset();
+          renderWantedList();
+          saveSharedState();
+          showToast('تمت إضافة المطلوب إلى القائمة للجميع');
+        });
+      }
+
       renderAll();
       syncFromFirebase(false);
       setInterval(() => {
@@ -1137,4 +1313,9 @@
     });
   </script>
 </body>
-</html>
+</html>'''
+
+with open('index-v6.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("Generated:", os.path.abspath('index-v6.html'))
