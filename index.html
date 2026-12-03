@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>وحدة السوات</title>
+
+  <meta property="og:site_name" content="وحدة السوات" />
+  <meta property="og:title" content="وحدة السوات" />
+  <meta property="og:description" content="متابعة الميدان، المناصب، جدول الأكواد، البلاغات، التقارير، وقائمة المطلوبين" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +28,24 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .net-canvas {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      background-color: #070b14;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow: hidden;
+    }
+    .net-node {
+      position: absolute;
+      width: 190px;
+      user-select: none;
+      touch-action: none;
+      z-index: 10;
+    }
   </style>
 </head>
 <body class="tactical-bg min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
@@ -163,21 +188,27 @@
         </div>
       </section>
 
+      <!-- TAB 4: NETWORK FIELD REPORTS -->
       <section id="tab-field-reports" class="tab-panel hidden space-y-5">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
-          <h3 class="text-base sm:text-lg font-extrabold text-white">التقارير</h3>
+        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-5">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">التقارير الشبكية</h3>
+            <p class="text-xs text-slate-400">أنشئ تقريراً ثم أضف بطاقات (اسم، رقم، صورة، ملاحظة) ووصلها ببعضها واسحبها بحرية</p>
+          </div>
+
           <form id="field-report-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-3.5">
-            <input id="field-report-title" type="text" required placeholder="عنوان التقرير (مثال: تقرير مداهمة)" class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
+            <input id="field-report-title" type="text" required placeholder="عنوان التقرير الشبكي (مثال: شبكة تهريب)" class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
             <input id="field-report-author" type="text" required placeholder="معد التقرير / الكود (مثال: S-5)" class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
             <select id="field-report-type" class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white">
-              <option value="تقرير عملية">تقرير عملية</option>
-              <option value="تقرير جاهزية">تقرير جاهزية</option>
+              <option value="تقرير شبكة">تقرير شبكة</option>
               <option value="تقرير تحقيق">تقرير تحقيق</option>
+              <option value="تقرير مداهمة">تقرير مداهمة</option>
             </select>
-            <button type="submit" class="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm py-2 px-4 transition cursor-pointer">إضافة تقرير</button>
-            <input id="field-report-summary" type="text" required placeholder="ملخص التقرير أو تفاصيله" class="sm:col-span-2 lg:col-span-4 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
+            <button type="submit" class="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm py-2 px-4 transition cursor-pointer">إنشاء تقرير شبكي</button>
+            <input id="field-report-summary" type="text" required placeholder="ملخص التقرير أو هدف الشبكة" class="sm:col-span-2 lg:col-span-4 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs sm:text-sm text-white" />
           </form>
-          <div id="field-reports-list" class="space-y-3"></div>
+
+          <div id="field-reports-list" class="space-y-6"></div>
         </div>
       </section>
 
@@ -222,7 +253,7 @@
             </div>
             <div class="rounded-2xl bg-slate-900/75 border border-sky-500/30 p-4 space-y-2">
               <h4 class="text-sm font-extrabold text-sky-300">صلاحية العمليات</h4>
-              <p class="text-xs text-slate-300">إضافة البلاغات والتقارير والمطلوبين وتحديث حالتهم.</p>
+              <p class="text-xs text-slate-300">إضافة البلاغات والتقارير الشبكية والمطلوبين وتحديث حالتهم.</p>
             </div>
             <div class="rounded-2xl bg-slate-900/75 border border-amber-500/30 p-4 space-y-2">
               <h4 class="text-sm font-extrabold text-amber-300">صلاحية الإدارة الكاملة</h4>
@@ -258,6 +289,7 @@
       { id: 'c-8', name: 'مصطفى اوغلو', code: 'S-12', rank: 'فرد', note: 'عنصر ميداني' },
       { id: 'c-9', name: 'ريغار ريد', code: 'S-11', rank: 'فرد', note: 'عنصر ميداني' }
     ];
+
     let pendingTier = null, isRemoteInitialized = false, lastRemoteSignature = '', uploadedWantedPhotoData = '';
     let appState = { accessLevel: 'guest', activeTab: 'codes', readiness: 'جاهز', codes: DEFAULT_CODES.slice(), reports: [], fieldReports: [], wantedList: [] };
 
@@ -281,6 +313,7 @@
     }
     function hasFullAccess() { return appState.accessLevel === 'full'; }
     function hasOpAccess() { return appState.accessLevel === 'op' || appState.accessLevel === 'full'; }
+
     function openPasswordModal(tier) {
       pendingTier = tier;
       document.getElementById('pw-modal-title').textContent = tier === 'full' ? 'باسورد الإدارة الكاملة' : 'باسورد العمليات';
@@ -291,6 +324,7 @@
     function closePasswordModal() { pendingTier = null; document.getElementById('password-modal').classList.add('hidden'); }
     function logoutAccess() { appState.accessLevel = 'guest'; renderAll(); showToast('تم الرجوع إلى وضع العرض فقط'); }
     function enterSwatPortal() { document.getElementById('start-screen').style.display = 'none'; renderAll(); syncFromFirebase(false); }
+
     function setSyncBadge(text, tone) {
       const b = document.getElementById('sync-status-badge');
       if (!b) return;
@@ -299,26 +333,61 @@
         ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
         : 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
     }
+
+    function normalizeReportsList(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map(r => ({
+        ...r,
+        nodes: Array.isArray(r.nodes) ? r.nodes : [],
+        links: Array.isArray(r.links) ? r.links : []
+      }));
+    }
+
     async function saveSharedState() {
-      const payload = { readiness: appState.readiness, codes: appState.codes, reports: appState.reports, fieldReports: appState.fieldReports, wantedList: appState.wantedList, updatedAt: Date.now() };
-      lastRemoteSignature = JSON.stringify({ readiness: payload.readiness, codes: payload.codes, reports: payload.reports, fieldReports: payload.fieldReports, wantedList: payload.wantedList });
+      const payload = {
+        readiness: appState.readiness,
+        codes: appState.codes,
+        reports: appState.reports,
+        fieldReports: appState.fieldReports,
+        wantedList: appState.wantedList,
+        updatedAt: Date.now()
+      };
+      lastRemoteSignature = JSON.stringify({
+        readiness: payload.readiness,
+        codes: payload.codes,
+        reports: payload.reports,
+        fieldReports: payload.fieldReports,
+        wantedList: payload.wantedList
+      });
       try {
-        await fetch(SHARED_DATA_ENDPOINT, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        await fetch(SHARED_DATA_ENDPOINT, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
         setSyncBadge('متصل ومزامن', 'ok');
       } catch (e) { setSyncBadge('تعذر الحفظ', 'warn'); }
     }
+
     async function syncFromFirebase(showToastOnUpdate) {
       try {
         const res = await fetch(`${SHARED_DATA_ENDPOINT}?t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (!data) { await saveSharedState(); return; }
-        const sig = JSON.stringify({ readiness: data.readiness || 'جاهز', codes: data.codes || DEFAULT_CODES, reports: data.reports || [], fieldReports: data.fieldReports || [], wantedList: data.wantedList || [] });
+        const normalizedFieldReports = normalizeReportsList(data.fieldReports);
+        const sig = JSON.stringify({
+          readiness: data.readiness || 'جاهز',
+          codes: data.codes || DEFAULT_CODES,
+          reports: data.reports || [],
+          fieldReports: normalizedFieldReports,
+          wantedList: data.wantedList || []
+        });
         if (sig !== lastRemoteSignature) {
           lastRemoteSignature = sig;
           appState.readiness = data.readiness || 'جاهز';
           appState.codes = Array.isArray(data.codes) ? data.codes : DEFAULT_CODES.slice();
           appState.reports = Array.isArray(data.reports) ? data.reports : [];
-          appState.fieldReports = Array.isArray(data.fieldReports) ? data.fieldReports : [];
+          appState.fieldReports = normalizedFieldReports;
           appState.wantedList = Array.isArray(data.wantedList) ? data.wantedList : [];
           renderAll();
           if (isRemoteInitialized && showToastOnUpdate) showToast('تم تحديث البيانات');
@@ -327,18 +396,26 @@
         setSyncBadge('متصل ومزامن', 'ok');
       } catch (e) { setSyncBadge('غير متصل', 'warn'); }
     }
+
     function setActiveTab(tabName) {
       appState.activeTab = tabName;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tabName));
       document.querySelectorAll('.tab-btn').forEach(b => {
         const active = b.getAttribute('data-tab') === tabName;
-        b.className = active ? 'tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-sky-400 text-sky-300 whitespace-nowrap cursor-pointer' : 'tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap cursor-pointer';
+        b.className = active
+          ? 'tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-sky-400 text-sky-300 whitespace-nowrap cursor-pointer'
+          : 'tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap cursor-pointer';
       });
+      if (tabName === 'field-reports') {
+        requestAnimationFrame(drawAllNetworkLines);
+      }
     }
+
     function setReadiness(status) {
       if (!hasFullAccess()) { openPasswordModal('full'); return; }
       appState.readiness = status; renderReadiness(); saveSharedState();
     }
+
     function renderReadiness() {
       document.getElementById('readiness-pill').textContent = appState.readiness;
       document.querySelectorAll('.readiness-btn').forEach(btn => {
@@ -346,6 +423,7 @@
         btn.className = active ? 'readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 cursor-pointer' : 'readiness-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 cursor-pointer';
       });
     }
+
     function renderCodesTable() {
       document.getElementById('count-codes').textContent = String(appState.codes.length);
       const q = (document.getElementById('code-search').value || '').trim().toLowerCase();
@@ -360,6 +438,7 @@
         </tr>`).join('');
     }
     window.deleteCodeRow = function(id) { if (!hasFullAccess()) { openPasswordModal('full'); return; } appState.codes = appState.codes.filter(c => c.id !== id); renderCodesTable(); renderRoster(); saveSharedState(); };
+
     function renderRoster() {
       document.getElementById('count-roster').textContent = String(RANK_ORDER.length);
       document.getElementById('roster-list').innerHTML = RANK_ORDER.map((rankName, idx) => {
@@ -368,16 +447,363 @@
         return `<div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm font-extrabold text-white">${idx + 1}. ${escapeHtml(rankName)}</h4><div class="flex flex-wrap gap-1.5">${badges}</div></div><p class="text-xs text-slate-300">${escapeHtml(RANK_DESCRIPTIONS[rankName] || '')}</p></div>`;
       }).join('');
     }
+
     function renderReports() {
       document.getElementById('count-reports').textContent = String(appState.reports.length);
       document.getElementById('reports-list').innerHTML = appState.reports.map(r => `<div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 flex justify-between items-center"><div><div class="text-sm font-extrabold text-white">${escapeHtml(r.title)}</div><div class="text-xs text-slate-400">${escapeHtml(r.officer)}</div></div><button type="button" onclick="deleteReportItem('${r.id}')" class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold cursor-pointer">حذف</button></div>`).join('');
     }
     window.deleteReportItem = function(id) { if (!hasFullAccess()) { openPasswordModal('full'); return; } appState.reports = appState.reports.filter(r => r.id !== id); renderReports(); saveSharedState(); };
-    function renderFieldReports() {
-      document.getElementById('count-field-reports').textContent = String(appState.fieldReports.length);
-      document.getElementById('field-reports-list').innerHTML = appState.fieldReports.map(r => `<div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1"><div class="flex justify-between"><span class="text-sm font-extrabold text-white">${escapeHtml(r.title)}</span><button type="button" onclick="deleteFieldReportItem('${r.id}')" class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold cursor-pointer">حذف</button></div><div class="text-xs text-slate-400">${escapeHtml(r.author)} • ${escapeHtml(r.date)}</div><p class="text-xs text-slate-200">${escapeHtml(r.summary)}</p></div>`).join('');
+
+    // NETWORK FIELD REPORTS LOGIC
+    function compressNetImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 420;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.7));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
-    window.deleteFieldReportItem = function(id) { if (!hasFullAccess()) { openPasswordModal('full'); return; } appState.fieldReports = appState.fieldReports.filter(r => r.id !== id); renderFieldReports(); saveSharedState(); };
+
+    window.handleNetNodeFile = async function(reportId, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressNetImage(file);
+        const targetInput = document.getElementById(`net-node-photo-${reportId}`);
+        if (targetInput) targetInput.value = dataUrl;
+        showToast('تم تجهيز صورة البطاقة');
+      } catch (e) {
+        showToast('تعذر قراءة الصورة');
+      }
+    };
+
+    window.addNetworkNode = function(reportId) {
+      if (!hasOpAccess()) { openPasswordModal('op'); return; }
+      const rep = appState.fieldReports.find(r => r.id === reportId);
+      if (!rep) return;
+
+      const kind = document.getElementById(`net-node-kind-${reportId}`).value;
+      const title = document.getElementById(`net-node-title-${reportId}`).value.trim();
+      const detail = document.getElementById(`net-node-detail-${reportId}`).value.trim();
+      const photo = sanitizeImageSrc(document.getElementById(`net-node-photo-${reportId}`).value);
+
+      if (!title && !photo) {
+        showToast('أدخل اسماً أو رقماً أو صورة للبطاقة');
+        return;
+      }
+
+      rep.nodes = Array.isArray(rep.nodes) ? rep.nodes : [];
+      const idx = rep.nodes.length;
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      rep.nodes.push({
+        id: 'n-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        kind,
+        title: title || (kind === 'photo' ? 'صورة' : 'عنصر'),
+        detail,
+        photo,
+        x: 24 + col * 225,
+        y: 24 + row * 175
+      });
+
+      document.getElementById(`net-node-title-${reportId}`).value = '';
+      document.getElementById(`net-node-detail-${reportId}`).value = '';
+      document.getElementById(`net-node-photo-${reportId}`).value = '';
+      const fileInput = document.getElementById(`net-node-file-${reportId}`);
+      if (fileInput) fileInput.value = '';
+
+      renderFieldReports();
+      saveSharedState();
+      showToast('تمت إضافة البطاقة للشبكة');
+    };
+
+    window.addNetworkLink = function(reportId) {
+      if (!hasOpAccess()) { openPasswordModal('op'); return; }
+      const rep = appState.fieldReports.find(r => r.id === reportId);
+      if (!rep) return;
+
+      const fromId = document.getElementById(`net-link-from-${reportId}`).value;
+      const toId = document.getElementById(`net-link-to-${reportId}`).value;
+      const label = document.getElementById(`net-link-label-${reportId}`).value.trim();
+
+      if (!fromId || !toId || fromId === toId) {
+        showToast('اختر بطاقتين مختلفتين للتوصيل');
+        return;
+      }
+
+      rep.links = Array.isArray(rep.links) ? rep.links : [];
+      rep.links.push({
+        id: 'l-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        from: fromId,
+        to: toId,
+        label: label || 'مرتبط بـ'
+      });
+
+      document.getElementById(`net-link-label-${reportId}`).value = '';
+      renderFieldReports();
+      saveSharedState();
+      showToast('تم توصيل البطاقتين');
+    };
+
+    window.deleteNetworkLink = function(reportId, linkId) {
+      if (!hasOpAccess()) { openPasswordModal('op'); return; }
+      const rep = appState.fieldReports.find(r => r.id === reportId);
+      if (!rep) return;
+      rep.links = (rep.links || []).filter(l => l.id !== linkId);
+      renderFieldReports();
+      saveSharedState();
+    };
+
+    window.deleteNetworkNode = function(reportId, nodeId) {
+      if (!hasOpAccess()) { openPasswordModal('op'); return; }
+      const rep = appState.fieldReports.find(r => r.id === reportId);
+      if (!rep) return;
+      rep.nodes = (rep.nodes || []).filter(n => n.id !== nodeId);
+      rep.links = (rep.links || []).filter(l => l.from !== nodeId && l.to !== nodeId);
+      renderFieldReports();
+      saveSharedState();
+    };
+
+    window.editNetworkNode = function(reportId, nodeId) {
+      if (!hasOpAccess()) { openPasswordModal('op'); return; }
+      const rep = appState.fieldReports.find(r => r.id === reportId);
+      if (!rep) return;
+      const node = (rep.nodes || []).find(n => n.id === nodeId);
+      if (!node) return;
+      const nextTitle = prompt('تعديل الاسم / العنوان:', node.title);
+      if (nextTitle === null) return;
+      const nextDetail = prompt('تعديل الرقم أو التفاصيل:', node.detail || '');
+      if (nextDetail === null) return;
+      node.title = nextTitle.trim() || node.title;
+      node.detail = nextDetail.trim();
+      renderFieldReports();
+      saveSharedState();
+      showToast('تم تحديث البطاقة');
+    };
+
+    function drawAllNetworkLines() {
+      appState.fieldReports.forEach(rep => {
+        const svg = document.getElementById(`net-svg-${rep.id}`);
+        const canvas = document.getElementById(`net-canvas-${rep.id}`);
+        if (!svg || !canvas) return;
+        const nodes = Array.isArray(rep.nodes) ? rep.nodes : [];
+        const links = Array.isArray(rep.links) ? rep.links : [];
+        const nodeMap = {};
+        nodes.forEach(n => { nodeMap[n.id] = n; });
+
+        svg.setAttribute('viewBox', `0 0 ${canvas.clientWidth || 800} ${canvas.clientHeight || 520}`);
+        svg.innerHTML = links.map(link => {
+          const a = nodeMap[link.from];
+          const b = nodeMap[link.to];
+          if (!a || !b) return '';
+          const x1 = (a.x || 20) + 95;
+          const y1 = (a.y || 20) + 45;
+          const x2 = (b.x || 20) + 95;
+          const y2 = (b.y || 20) + 45;
+          const mx = (x1 + x2) / 2;
+          const my = (y1 + y2) / 2;
+          return `
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 3" opacity="0.85" />
+            <rect x="${mx - 42}" y="${my - 11}" width="84" height="22" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
+            <text x="${mx}" y="${my + 4}" text-anchor="middle" fill="#e0f2fe" font-size="11" font-family="Cairo, sans-serif">${escapeHtml(link.label || 'مرتبط')}</text>
+          `;
+        }).join('');
+      });
+    }
+
+    function attachDragHandlers() {
+      document.querySelectorAll('.net-node').forEach(el => {
+        el.addEventListener('pointerdown', e => {
+          if (e.target.closest('button')) return;
+          if (!hasOpAccess()) {
+            openPasswordModal('op');
+            return;
+          }
+          const reportId = el.getAttribute('data-report-id');
+          const nodeId = el.getAttribute('data-node-id');
+          const canvas = document.getElementById(`net-canvas-${reportId}`);
+          const rep = appState.fieldReports.find(r => r.id === reportId);
+          const node = rep && (rep.nodes || []).find(n => n.id === nodeId);
+          if (!canvas || !node) return;
+
+          el.setPointerCapture(e.pointerId);
+          const rect = canvas.getBoundingClientRect();
+          const offsetX = e.clientX - rect.left - (node.x || 0);
+          const offsetY = e.clientY - rect.top - (node.y || 0);
+
+          const onMove = moveEvent => {
+            const nx = Math.max(8, Math.min(rect.width - 198, moveEvent.clientX - rect.left - offsetX));
+            const ny = Math.max(8, Math.min(rect.height - 110, moveEvent.clientY - rect.top - offsetY));
+            node.x = Math.round(nx);
+            node.y = Math.round(ny);
+            el.style.left = `${node.x}px`;
+            el.style.top = `${node.y}px`;
+            drawAllNetworkLines();
+          };
+
+          const onUp = () => {
+            el.releasePointerCapture(e.pointerId);
+            el.removeEventListener('pointermove', onMove);
+            el.removeEventListener('pointerup', onUp);
+            saveSharedState();
+          };
+
+          el.addEventListener('pointermove', onMove);
+          el.addEventListener('pointerup', onUp);
+        });
+      });
+    }
+
+    function renderFieldReports() {
+      const container = document.getElementById('field-reports-list');
+      document.getElementById('count-field-reports').textContent = String(appState.fieldReports.length);
+      if (!container) return;
+
+      if (!appState.fieldReports.length) {
+        container.innerHTML = '<div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 text-xs text-slate-400">لا توجد تقارير شبكية حالياً، أنشئ تقريراً من النموذج بالأعلى.</div>';
+        return;
+      }
+
+      container.innerHTML = appState.fieldReports.map(rep => {
+        const nodes = Array.isArray(rep.nodes) ? rep.nodes : [];
+        const links = Array.isArray(rep.links) ? rep.links : [];
+        const nodeMap = {};
+        nodes.forEach(n => { nodeMap[n.id] = n; });
+
+        const nodeOptions = nodes.map(n => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.title)}${n.detail ? ' (' + escapeHtml(n.detail) + ')' : ''}</option>`).join('');
+
+        const nodesHtml = nodes.map(n => {
+          const kindLabel = n.kind === 'phone' ? 'رقم' : n.kind === 'photo' ? 'صورة' : n.kind === 'note' ? 'ملاحظة' : 'اسم';
+          const badgeColor = n.kind === 'phone'
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : n.kind === 'photo'
+              ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+              : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+
+          const photoHtml = n.photo
+            ? `<img src="${escapeHtml(n.photo)}" alt="${escapeHtml(n.title)}" class="w-full h-24 object-cover rounded-lg border border-slate-700 mt-1.5" />`
+            : '';
+
+          return `
+            <div class="net-node rounded-xl bg-slate-900/95 border border-slate-700 hover:border-sky-400 p-2.5 shadow-xl cursor-grab active:cursor-grabbing"
+                 data-report-id="${escapeHtml(rep.id)}" data-node-id="${escapeHtml(n.id)}"
+                 style="left:${Number(n.x || 20)}px;top:${Number(n.y || 20)}px;">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeColor}">${kindLabel}</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="editNetworkNode('${escapeHtml(rep.id)}','${escapeHtml(n.id)}')" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 hover:bg-slate-700 cursor-pointer">تعديل</button>
+                  <button type="button" onclick="deleteNetworkNode('${escapeHtml(rep.id)}','${escapeHtml(n.id)}')" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-rose-300 hover:bg-slate-700 cursor-pointer">×</button>
+                </div>
+              </div>
+              <div class="text-xs font-extrabold text-white truncate">${escapeHtml(n.title)}</div>
+              ${n.detail ? `<div class="text-[11px] text-slate-300 truncate mt-0.5">${escapeHtml(n.detail)}</div>` : ''}
+              ${photoHtml}
+            </div>
+          `;
+        }).join('');
+
+        const linksListHtml = links.length
+          ? links.map(l => {
+              const a = nodeMap[l.from];
+              const b = nodeMap[l.to];
+              return `
+                <span class="inline-flex items-center gap-1.5 text-xs bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-slate-200">
+                  <strong class="text-sky-300">${escapeHtml(a ? a.title : l.from)}</strong>
+                  <span class="text-amber-300">[${escapeHtml(l.label)}]</span>
+                  <strong class="text-sky-300">${escapeHtml(b ? b.title : l.to)}</strong>
+                  <button type="button" onclick="deleteNetworkLink('${escapeHtml(rep.id)}','${escapeHtml(l.id)}')" class="text-rose-400 hover:text-rose-300 font-bold cursor-pointer">×</button>
+                </span>
+              `;
+            }).join('')
+          : '<span class="text-xs text-slate-500">لا توجد روابط بين البطاقات بعد</span>';
+
+        return `
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-base font-extrabold text-white">${escapeHtml(rep.title)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/25">${escapeHtml(rep.type || 'تقرير شبكة')}</span>
+                </div>
+                <div class="text-xs text-slate-400 mt-1">معد التقرير: <strong class="text-sky-300">${escapeHtml(rep.author)}</strong> • ${escapeHtml(rep.date || '')} — ${escapeHtml(rep.summary || '')}</div>
+              </div>
+              <button type="button" onclick="deleteFieldReportItem('${escapeHtml(rep.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">حذف التقرير</button>
+            </div>
+
+            <!-- Add Node Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+              <select id="net-node-kind-${escapeHtml(rep.id)}" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+                <option value="person">اسم / شخص</option>
+                <option value="phone">رقم</option>
+                <option value="photo">صورة</option>
+                <option value="note">ملاحظة</option>
+              </select>
+              <input id="net-node-title-${escapeHtml(rep.id)}" type="text" placeholder="الاسم أو العنوان" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+              <input id="net-node-detail-${escapeHtml(rep.id)}" type="text" placeholder="الرقم أو التفاصيل" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+              <input id="net-node-photo-${escapeHtml(rep.id)}" type="text" placeholder="رابط صورة (اختياري)" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+              <label class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 text-xs font-bold text-sky-300 text-center cursor-pointer truncate">
+                رفع صورة
+                <input id="net-node-file-${escapeHtml(rep.id)}" type="file" accept="image/*" onchange="handleNetNodeFile('${escapeHtml(rep.id)}', this)" class="hidden" />
+              </label>
+              <button type="button" onclick="addNetworkNode('${escapeHtml(rep.id)}')" class="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2 px-3 cursor-pointer">+ إضافة بطاقة</button>
+            </div>
+
+            <!-- Connect Two Nodes Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+              <select id="net-link-from-${escapeHtml(rep.id)}" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+                <option value="">من بطاقة...</option>
+                ${nodeOptions}
+              </select>
+              <select id="net-link-to-${escapeHtml(rep.id)}" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+                <option value="">إلى بطاقة...</option>
+                ${nodeOptions}
+              </select>
+              <input id="net-link-label-${escapeHtml(rep.id)}" type="text" placeholder="نوع الربط (مثال: رقم، شريك، صورة)" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+              <button type="button" onclick="addNetworkLink('${escapeHtml(rep.id)}')" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2 px-3 cursor-pointer">توصيل الشبكة</button>
+            </div>
+
+            <!-- Interactive Network Canvas -->
+            <div id="net-canvas-${escapeHtml(rep.id)}" class="net-canvas rounded-2xl border border-slate-800">
+              <svg id="net-svg-${escapeHtml(rep.id)}" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
+              ${nodesHtml}
+            </div>
+
+            <!-- Links List -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-400">الروابط النشطة:</span>
+              ${linksListHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      attachDragHandlers();
+      requestAnimationFrame(drawAllNetworkLines);
+    }
+
+    window.deleteFieldReportItem = function(id) {
+      if (!hasFullAccess()) { openPasswordModal('full'); return; }
+      appState.fieldReports = appState.fieldReports.filter(r => r.id !== id);
+      renderFieldReports();
+      saveSharedState();
+    };
+
     function renderWantedList() {
       document.getElementById('count-wanted').textContent = String(appState.wantedList.length);
       const q = (document.getElementById('wanted-search').value || '').trim().toLowerCase();
@@ -390,12 +816,14 @@
     }
     window.toggleWantedStatus = function(id) { if (!hasOpAccess()) { openPasswordModal('op'); return; } appState.wantedList = appState.wantedList.map(i => i.id === id ? { ...i, status: i.status === 'تم القبض' ? 'مطلوب حالياً' : 'تم القبض' } : i); renderWantedList(); saveSharedState(); };
     window.deleteWantedItem = function(id) { if (!hasFullAccess()) { openPasswordModal('full'); return; } appState.wantedList = appState.wantedList.filter(i => i.id !== id); renderWantedList(); saveSharedState(); };
+
     function renderAll() {
       const badge = document.getElementById('access-badge');
       badge.textContent = appState.accessLevel === 'full' ? 'صلاحية الإدارة الكاملة' : appState.accessLevel === 'op' ? 'صلاحية العمليات' : 'زائر (عرض فقط)';
       document.getElementById('btn-logout-access').classList.toggle('hidden', appState.accessLevel === 'guest');
       renderReadiness(); renderCodesTable(); renderRoster(); renderReports(); renderFieldReports(); renderWantedList(); setActiveTab(appState.activeTab);
     }
+
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('password-form').addEventListener('submit', e => {
         e.preventDefault();
@@ -424,8 +852,18 @@
       document.getElementById('field-report-form').addEventListener('submit', e => {
         e.preventDefault();
         if (!hasOpAccess()) { openPasswordModal('op'); return; }
-        appState.fieldReports.unshift({ id: 'fr-' + Date.now(), title: document.getElementById('field-report-title').value.trim(), author: document.getElementById('field-report-author').value.trim(), type: document.getElementById('field-report-type').value, summary: document.getElementById('field-report-summary').value.trim(), date: new Date().toLocaleDateString('ar-SA') });
+        appState.fieldReports.unshift({
+          id: 'fr-' + Date.now(),
+          title: document.getElementById('field-report-title').value.trim(),
+          author: document.getElementById('field-report-author').value.trim(),
+          type: document.getElementById('field-report-type').value,
+          summary: document.getElementById('field-report-summary').value.trim(),
+          date: new Date().toLocaleDateString('ar-SA'),
+          nodes: [],
+          links: []
+        });
         e.target.reset(); renderFieldReports(); saveSharedState();
+        showToast('تم إنشاء التقرير الشبكي');
       });
       document.getElementById('wanted-photo-file').addEventListener('change', () => {
         const file = document.getElementById('wanted-photo-file').files[0];
@@ -453,6 +891,7 @@
         e.target.reset(); uploadedWantedPhotoData = ''; document.getElementById('wanted-photo-preview-wrap').classList.add('hidden'); document.getElementById('btn-clear-wanted-photo').classList.add('hidden');
         renderWantedList(); saveSharedState();
       });
+      window.addEventListener('resize', drawAllNetworkLines);
       renderAll(); syncFromFirebase(false); setInterval(() => syncFromFirebase(true), 6000);
     });
   </script>
