@@ -31,7 +31,7 @@
     .net-canvas {
       position: relative;
       width: 100%;
-      height: 520px;
+      height: 540px;
       background-color: #070b14;
       background-image:
         linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
@@ -41,7 +41,7 @@
     }
     .net-node {
       position: absolute;
-      width: 190px;
+      width: 215px;
       user-select: none;
       touch-action: none;
       z-index: 10;
@@ -188,12 +188,11 @@
         </div>
       </section>
 
-      <!-- TAB 4: NETWORK FIELD REPORTS -->
       <section id="tab-field-reports" class="tab-panel hidden space-y-5">
         <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-5">
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-white">التقارير الشبكية</h3>
-            <p class="text-xs text-slate-400">أنشئ تقريراً ثم أضف بطاقات (اسم، رقم، صورة، ملاحظة) ووصلها ببعضها واسحبها بحرية</p>
+            <p class="text-xs text-slate-400">أنشئ تقريراً ثم أضف بطاقات (اسم، رقم، صورة، فيديو، ملاحظة) ووصلها ببعض واسحبها بحرية</p>
           </div>
 
           <form id="field-report-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-3.5">
@@ -300,6 +299,18 @@
       const val = String(raw || '').trim();
       if (!val) return '';
       if (/^https?:\/\//i.test(val) || /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(val)) return val;
+      return '';
+    }
+    function getYoutubeEmbedUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      const m = val.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : '';
+    }
+    function sanitizeVideoSrc(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      if (/^https?:\/\/.+/i.test(val) || /^data:video\/(mp4|webm|ogg|quicktime);base64,/i.test(val)) return val;
       return '';
     }
     function showToast(message) {
@@ -454,7 +465,6 @@
     }
     window.deleteReportItem = function(id) { if (!hasFullAccess()) { openPasswordModal('full'); return; } appState.reports = appState.reports.filter(r => r.id !== id); renderReports(); saveSharedState(); };
 
-    // NETWORK FIELD REPORTS LOGIC
     function compressNetImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -480,16 +490,33 @@
       });
     }
 
-    window.handleNetNodeFile = async function(reportId, inputEl) {
+    window.handleNetMediaFile = async function(reportId, inputEl) {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
+      const kindSelect = document.getElementById(`net-node-kind-${reportId}`);
+      const targetInput = document.getElementById(`net-node-media-${reportId}`);
+      if (file.type.startsWith('video/')) {
+        if (kindSelect) kindSelect.value = 'video';
+        if (file.size > 2.5 * 1024 * 1024) {
+          showToast('الفيديو أكبر من 2.5MB؛ ضع رابط يوتيوب أو رابط فيديو مباشر');
+          inputEl.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (targetInput) targetInput.value = reader.result;
+          showToast('تم تجهيز الفيديو للبطاقة');
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+      if (kindSelect) kindSelect.value = 'photo';
       try {
         const dataUrl = await compressNetImage(file);
-        const targetInput = document.getElementById(`net-node-photo-${reportId}`);
         if (targetInput) targetInput.value = dataUrl;
         showToast('تم تجهيز صورة البطاقة');
       } catch (e) {
-        showToast('تعذر قراءة الصورة');
+        showToast('تعذر قراءة الملف');
       }
     };
 
@@ -501,10 +528,12 @@
       const kind = document.getElementById(`net-node-kind-${reportId}`).value;
       const title = document.getElementById(`net-node-title-${reportId}`).value.trim();
       const detail = document.getElementById(`net-node-detail-${reportId}`).value.trim();
-      const photo = sanitizeImageSrc(document.getElementById(`net-node-photo-${reportId}`).value);
+      const rawMedia = document.getElementById(`net-node-media-${reportId}`).value.trim();
+      const photo = kind === 'photo' ? sanitizeImageSrc(rawMedia) : '';
+      const video = kind === 'video' ? sanitizeVideoSrc(rawMedia) : '';
 
-      if (!title && !photo) {
-        showToast('أدخل اسماً أو رقماً أو صورة للبطاقة');
+      if (!title && !photo && !video) {
+        showToast('أدخل اسماً أو رقماً أو صورة أو رابط فيديو');
         return;
       }
 
@@ -515,16 +544,17 @@
       rep.nodes.push({
         id: 'n-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
         kind,
-        title: title || (kind === 'photo' ? 'صورة' : 'عنصر'),
+        title: title || (kind === 'video' ? 'مقطع فيديو' : kind === 'photo' ? 'صورة' : 'عنصر'),
         detail,
         photo,
-        x: 24 + col * 225,
-        y: 24 + row * 175
+        video,
+        x: 24 + col * 240,
+        y: 24 + row * 195
       });
 
       document.getElementById(`net-node-title-${reportId}`).value = '';
       document.getElementById(`net-node-detail-${reportId}`).value = '';
-      document.getElementById(`net-node-photo-${reportId}`).value = '';
+      document.getElementById(`net-node-media-${reportId}`).value = '';
       const fileInput = document.getElementById(`net-node-file-${reportId}`);
       if (fileInput) fileInput.value = '';
 
@@ -607,14 +637,14 @@
         const nodeMap = {};
         nodes.forEach(n => { nodeMap[n.id] = n; });
 
-        svg.setAttribute('viewBox', `0 0 ${canvas.clientWidth || 800} ${canvas.clientHeight || 520}`);
+        svg.setAttribute('viewBox', `0 0 ${canvas.clientWidth || 800} ${canvas.clientHeight || 540}`);
         svg.innerHTML = links.map(link => {
           const a = nodeMap[link.from];
           const b = nodeMap[link.to];
           if (!a || !b) return '';
-          const x1 = (a.x || 20) + 95;
+          const x1 = (a.x || 20) + 107;
           const y1 = (a.y || 20) + 45;
-          const x2 = (b.x || 20) + 95;
+          const x2 = (b.x || 20) + 107;
           const y2 = (b.y || 20) + 45;
           const mx = (x1 + x2) / 2;
           const my = (y1 + y2) / 2;
@@ -630,7 +660,7 @@
     function attachDragHandlers() {
       document.querySelectorAll('.net-node').forEach(el => {
         el.addEventListener('pointerdown', e => {
-          if (e.target.closest('button')) return;
+          if (e.target.closest('button, video, iframe')) return;
           if (!hasOpAccess()) {
             openPasswordModal('op');
             return;
@@ -648,8 +678,8 @@
           const offsetY = e.clientY - rect.top - (node.y || 0);
 
           const onMove = moveEvent => {
-            const nx = Math.max(8, Math.min(rect.width - 198, moveEvent.clientX - rect.left - offsetX));
-            const ny = Math.max(8, Math.min(rect.height - 110, moveEvent.clientY - rect.top - offsetY));
+            const nx = Math.max(8, Math.min(rect.width - 224, moveEvent.clientX - rect.left - offsetX));
+            const ny = Math.max(8, Math.min(rect.height - 130, moveEvent.clientY - rect.top - offsetY));
             node.x = Math.round(nx);
             node.y = Math.round(ny);
             el.style.left = `${node.x}px`;
@@ -689,15 +719,24 @@
         const nodeOptions = nodes.map(n => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.title)}${n.detail ? ' (' + escapeHtml(n.detail) + ')' : ''}</option>`).join('');
 
         const nodesHtml = nodes.map(n => {
-          const kindLabel = n.kind === 'phone' ? 'رقم' : n.kind === 'photo' ? 'صورة' : n.kind === 'note' ? 'ملاحظة' : 'اسم';
+          const kindLabel = n.kind === 'phone' ? 'رقم' : n.kind === 'photo' ? 'صورة' : n.kind === 'video' ? 'فيديو' : n.kind === 'note' ? 'ملاحظة' : 'اسم';
           const badgeColor = n.kind === 'phone'
             ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
             : n.kind === 'photo'
               ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-              : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+              : n.kind === 'video'
+                ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
+                : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
 
           const photoHtml = n.photo
             ? `<img src="${escapeHtml(n.photo)}" alt="${escapeHtml(n.title)}" class="w-full h-24 object-cover rounded-lg border border-slate-700 mt-1.5" />`
+            : '';
+
+          const ytEmbed = n.video ? getYoutubeEmbedUrl(n.video) : '';
+          const videoHtml = n.kind === 'video' && n.video
+            ? (ytEmbed
+                ? `<iframe src="${escapeHtml(ytEmbed)}" class="w-full h-28 rounded-lg border border-slate-700 mt-1.5" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                : `<video src="${escapeHtml(n.video)}" controls preload="metadata" class="w-full h-28 rounded-lg border border-slate-700 mt-1.5 bg-black"></video>`)
             : '';
 
           return `
@@ -714,6 +753,7 @@
               <div class="text-xs font-extrabold text-white truncate">${escapeHtml(n.title)}</div>
               ${n.detail ? `<div class="text-[11px] text-slate-300 truncate mt-0.5">${escapeHtml(n.detail)}</div>` : ''}
               ${photoHtml}
+              ${videoHtml}
             </div>
           `;
         }).join('');
@@ -746,25 +786,24 @@
               <button type="button" onclick="deleteFieldReportItem('${escapeHtml(rep.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 text-xs font-bold cursor-pointer">حذف التقرير</button>
             </div>
 
-            <!-- Add Node Bar -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
               <select id="net-node-kind-${escapeHtml(rep.id)}" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
                 <option value="person">اسم / شخص</option>
                 <option value="phone">رقم</option>
                 <option value="photo">صورة</option>
+                <option value="video">فيديو</option>
                 <option value="note">ملاحظة</option>
               </select>
               <input id="net-node-title-${escapeHtml(rep.id)}" type="text" placeholder="الاسم أو العنوان" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
               <input id="net-node-detail-${escapeHtml(rep.id)}" type="text" placeholder="الرقم أو التفاصيل" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
-              <input id="net-node-photo-${escapeHtml(rep.id)}" type="text" placeholder="رابط صورة (اختياري)" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+              <input id="net-node-media-${escapeHtml(rep.id)}" type="text" placeholder="رابط صورة أو فيديو أو يوتيوب" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
               <label class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 text-xs font-bold text-sky-300 text-center cursor-pointer truncate">
-                رفع صورة
-                <input id="net-node-file-${escapeHtml(rep.id)}" type="file" accept="image/*" onchange="handleNetNodeFile('${escapeHtml(rep.id)}', this)" class="hidden" />
+                رفع صورة / فيديو
+                <input id="net-node-file-${escapeHtml(rep.id)}" type="file" accept="image/*,video/*" onchange="handleNetMediaFile('${escapeHtml(rep.id)}', this)" class="hidden" />
               </label>
               <button type="button" onclick="addNetworkNode('${escapeHtml(rep.id)}')" class="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2 px-3 cursor-pointer">+ إضافة بطاقة</button>
             </div>
 
-            <!-- Connect Two Nodes Bar -->
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
               <select id="net-link-from-${escapeHtml(rep.id)}" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
                 <option value="">من بطاقة...</option>
@@ -774,17 +813,15 @@
                 <option value="">إلى بطاقة...</option>
                 ${nodeOptions}
               </select>
-              <input id="net-link-label-${escapeHtml(rep.id)}" type="text" placeholder="نوع الربط (مثال: رقم، شريك، صورة)" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+              <input id="net-link-label-${escapeHtml(rep.id)}" type="text" placeholder="نوع الربط (مثال: رقم، شريك، فيديو)" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
               <button type="button" onclick="addNetworkLink('${escapeHtml(rep.id)}')" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2 px-3 cursor-pointer">توصيل الشبكة</button>
             </div>
 
-            <!-- Interactive Network Canvas -->
             <div id="net-canvas-${escapeHtml(rep.id)}" class="net-canvas rounded-2xl border border-slate-800">
               <svg id="net-svg-${escapeHtml(rep.id)}" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
               ${nodesHtml}
             </div>
 
-            <!-- Links List -->
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold text-slate-400">الروابط النشطة:</span>
               ${linksListHtml}
